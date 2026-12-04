@@ -1,6 +1,6 @@
 # 导航与布局变形
 
-本类共 25 条，来自分册「[手势、导航与微交互](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f)」。在 `data/cases.json` 中对应 `category` 为 `layout`。复制下方提示词即可用于 AI Coding。
+本类共 34 条，来自分册「[手势、导航与微交互](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f)」。在 `data/cases.json` 中对应 `category` 为 `layout`。复制下方提示词即可用于 AI Coding。
 
 - [卡片展开导航 / Card Nav](#rb-card-nav)
 - [流动菜单带 / Flowing Menu](#rb-flowing-menu)
@@ -30,6 +30,15 @@
 - [浮动槽口导航 / Notch](#aceternity-notch)
 - [灵动岛 / Dynamic Island](#cult-dynamic-island)
 
+- [评价双行跑马灯 / Marquee](#magic-marquee)
+- [文件树展开 / File Tree](#magic-file-tree)
+- [代码前后对比 / Code Comparison](#magic-code-comparison)
+- [品牌标识循环 / Logo Loop](#rb-logo-loop)
+- [无限移动证言卡 / Infinite Moving Cards](#aceternity-infinite-moving-cards)
+- [动画证言轮换 / Animated Testimonials](#aceternity-animated-testimonials)
+- [点击展开布局网格 / Layout Grid](#aceternity-layout-grid)
+- [粘性顶栏公告 / Sticky Banner](#aceternity-sticky-banner)
+- [弹簧滑动标签 / Swipe Tabs](#kokonut-smooth-tab)
 ## 整页滑移抽屉导航 / Page-Slide Drawer Nav
 
 <a id="page-slide-drawer"></a>
@@ -733,3 +742,256 @@ Motion 官方 layoutId 示例：两个不同树上的元素被识别为同一个
 【运动】共享布局 350–500ms，项不瞬移；组标题在变空/变有时高度平滑。
 【不要】顺序错乱或丢失滚动位置；没有「已置顶」的语义提示。reduced-motion 时瞬时换组，不播放滑移。
 ```
+
+## 评价双行跑马灯 / Marquee
+
+<a id="magic-marquee"></a>
+
+- 来源：AI Coding
+- 作者：Magic UI
+- 日期：采集于 2026-12-05
+- 子类：无限评价跑马灯
+- 触发：idle loop / hover pause
+- 技术栈：React / Tailwind / CSS animation
+- 官方演示：https://magicui.design/docs/components/marquee
+- 分册锚点：[magic-marquee](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#magic-marquee)
+
+两行用户评价卡反向无缝滚动，悬停暂停，两侧用渐变遮罩收口。比三维跑马灯更轻，是落地页社会证明的标准手法。
+
+链接：
+
+- [打开 Magic UI Marquee 演示](https://magicui.design/docs/components/marquee)（Magic UI）
+
+### 提示词
+
+```
+【场景】独立开发者工具落地页「用户怎么说」区：两行评价卡（头像、昵称、一句话），横向无缝滚动。
+【触发】进入视口后 idle 循环；悬停或键盘聚焦暂停。
+【运动】两行反向、时长约 20s 一圈，无缝拼接；左右各约 25% 宽渐变遮罩。reduced-motion 下静态展示前 4 条。
+【不要】嵌第三方网页；评价文案用真实产品口吻，不要 Lorem；不要与 3D Marquee 混用同一段。
+```
+
+## 文件树展开 / File Tree
+
+<a id="magic-file-tree"></a>
+
+- 来源：AI Coding
+- 作者：Magic UI
+- 日期：采集于 2026-12-05
+- 子类：目录树展开收起
+- 触发：click / keyboard
+- 技术栈：React / Tailwind
+- 官方演示：https://magicui.design/docs/components/file-tree
+- 分册锚点：[magic-file-tree](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#magic-file-tree)
+
+可展开的文件夹树，用来展示项目结构或文档目录。强调高度动画与选中态，而不是装饰性粒子。
+
+链接：
+
+- [打开 Magic UI File Tree 演示](https://magicui.design/docs/components/file-tree)（Magic UI）
+
+### 提示词
+
+```
+【场景】开发者文档侧栏：展示 monorepo 目录（apps/web、packages/ui、README）。点击文件夹展开/收起，当前文件高亮。
+【触发】click 与 Enter/Space；箭头键在可见节点间移动。
+【运动】子树高度 180–260ms 缓动展开；图标旋转对齐。reduced-motion 下瞬时开关。
+【不要】每次展开播粒子；不要假数据用 file1/file2；节点名要像真实仓库。
+```
+
+## 代码前后对比 / Code Comparison
+
+<a id="magic-code-comparison"></a>
+
+- 来源：AI Coding
+- 作者：Magic UI
+- 日期：采集于 2026-12-05
+- 子类：双栏代码对比
+- 触发：in-view / idle
+- 技术栈：React / Tailwind
+- 官方演示：https://magicui.design/docs/components/code-comparison
+- 分册锚点：[magic-code-comparison](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#magic-code-comparison)
+
+并排展示改前改后代码片段，适合迁移指南、重构说明或「一行配置替代一堆样板」。
+
+链接：
+
+- [打开 Magic UI Code Comparison 演示](https://magicui.design/docs/components/code-comparison)（Magic UI）
+
+### 提示词
+
+```
+【场景】组件库文档「迁移到 v2」：左栏旧 API 调用，右栏新 API；语法高亮，差异行轻量标色。
+【触发】in-view 一次入场；可选切换「只看差异」。
+【运动】两栏错开 40–80ms 淡入上移；差异行背景轻闪一次。reduced-motion 下静态双栏。
+【不要】用无意义伪代码；左右要语义对应；不要自动滚动抢走阅读。
+```
+
+## 品牌标识循环 / Logo Loop
+
+<a id="rb-logo-loop"></a>
+
+- 来源：AI Coding
+- 作者：React Bits
+- 日期：采集于 2026-12-05
+- 子类：品牌 logo 无缝循环
+- 触发：idle loop / hover pause
+- 技术栈：React / CSS animation
+- 官方演示：https://www.reactbits.dev/animations/logo-loop
+- 分册锚点：[rb-logo-loop](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#rb-logo-loop)
+
+技术栈或合作品牌 logo 无缝横向循环，悬停暂停。比评价跑马灯更偏「信任条」。
+
+链接：
+
+- [打开 React Bits Logo Loop 演示](https://www.reactbits.dev/animations/logo-loop)（React Bits）
+
+### 提示词
+
+```
+【场景】B2B 落地页「他们也在用」：8 个合作品牌单色 logo 横滑，悬停暂停并显示全名。
+【触发】idle；hover pause。
+【运动】无缝、匀速、约 25–35s 一圈。reduced-motion 下静态换行网格。
+【不要】假 logo 糊成色块；与评价 Marquee 区分场景；不要自动跳外链。
+```
+
+## 无限移动证言卡 / Infinite Moving Cards
+
+<a id="aceternity-infinite-moving-cards"></a>
+
+- 来源：AI Coding
+- 作者：Aceternity UI
+- 日期：采集于 2026-12-05
+- 子类：无限滚动证言卡带
+- 触发：idle loop / hover pause
+- 技术栈：React / Tailwind / CSS
+- 官方演示：https://ui.aceternity.com/components/infinite-moving-cards
+- 分册锚点：[aceternity-infinite-moving-cards](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#aceternity-infinite-moving-cards)
+
+证言或 logo 卡片无限横向移动，可反向、悬停暂停。与 Magic Marquee 同类场景，但卡片结构更偏 Aceternity 证言块。
+
+链接：
+
+- [打开 Aceternity Infinite Moving Cards 演示](https://ui.aceternity.com/components/infinite-moving-cards)（Aceternity UI）
+
+### 提示词
+
+```
+【场景】设计代理商首页证言带：客户名、职位、两句评价，卡片无限横移，悬停暂停阅读。
+【触发】idle；hover pause；提供「查看全部」静态列表链接。
+【运动】匀速无缝；方向可配。reduced-motion 静态栅格。
+【不要】与 Marquee 用同一套假评价；文案要可区分行业。
+```
+
+## 动画证言轮换 / Animated Testimonials
+
+<a id="aceternity-animated-testimonials"></a>
+
+- 来源：AI Coding
+- 作者：Aceternity UI
+- 日期：采集于 2026-12-05
+- 子类：证言图文轮换
+- 触发：interval / click
+- 技术栈：React / Motion
+- 官方演示：https://ui.aceternity.com/components/animated-testimonials
+- 分册锚点：[aceternity-animated-testimonials](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#aceternity-animated-testimonials)
+
+极简证言区：头像与引言同步轮换，可自动播放。强调版式节奏，不是跑马灯。
+
+链接：
+
+- [打开 Aceternity Animated Testimonials 演示](https://ui.aceternity.com/components/animated-testimonials)（Aceternity UI）
+
+### 提示词
+
+```
+【场景】咨询公司案例页：大引言 + 顾问照片与姓名职位；每 5s 或手动切换下一位。
+【触发】autoplay 可选；左右按钮与键盘。
+【运动】图与文共享淡入/位移 300–450ms。reduced-motion 瞬时换。
+【不要】做成跑马灯；引言要完整可读；保留暂停。
+```
+
+## 点击展开布局网格 / Layout Grid
+
+<a id="aceternity-layout-grid"></a>
+
+- 来源：AI Coding
+- 作者：Aceternity UI
+- 日期：采集于 2026-12-05
+- 子类：网格项点击展开
+- 触发：click / keyboard
+- 技术栈：React / Motion layout
+- 官方演示：https://ui.aceternity.com/components/layout-grid
+- 分册锚点：[aceternity-layout-grid](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#aceternity-layout-grid)
+
+网格中的一项点击后做布局动画展开成详情，强调 shared layout。
+
+链接：
+
+- [打开 Aceternity Layout Grid 演示](https://ui.aceternity.com/components/layout-grid)（Aceternity UI）
+
+### 提示词
+
+```
+【场景】摄影精选 2×2 网格：点一张展开为含标题、机位、简述的大图详情，再点关闭收回。
+【触发】click / Enter；Esc 关闭。
+【运动】layoutId 共享元素 300–450ms。reduced-motion 淡入详情层。
+【不要】与 Expandable Card 无差别——本条是网格多格竞争展开。
+```
+
+## 粘性顶栏公告 / Sticky Banner
+
+<a id="aceternity-sticky-banner"></a>
+
+- 来源：AI Coding
+- 作者：Aceternity UI
+- 日期：采集于 2026-12-05
+- 子类：滚动显隐粘性公告
+- 触发：scroll
+- 技术栈：React / Motion
+- 官方演示：https://ui.aceternity.com/components/sticky-banner
+- 分册锚点：[aceternity-sticky-banner](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#aceternity-sticky-banner)
+
+顶栏公告粘在顶部，向下滚动时收起，向上回看时再现。适合促销条或系统通知。
+
+链接：
+
+- [打开 Aceternity Sticky Banner 演示](https://ui.aceternity.com/components/sticky-banner)（Aceternity UI）
+
+### 提示词
+
+```
+【场景】电商店顶「满 199 包邮至 12 月 8 日」条：下滚隐藏，上滚出现；可关闭并记住。
+【触发】scroll direction；关闭按钮。
+【运动】显隐 200–280ms。reduced-motion 瞬时。
+【不要】与主导航抢点击；关闭后勿每页强弹。
+```
+
+## 弹簧滑动标签 / Swipe Tabs
+
+<a id="kokonut-smooth-tab"></a>
+
+- 来源：AI Coding
+- 作者：KokonutUI
+- 日期：采集于 2026-12-05
+- 子类：可滑动弹簧标签页
+- 触发：click / drag / keyboard
+- 技术栈：React / Motion
+- 官方演示：https://kokonutui.com/docs/components/smooth-tab
+- 分册锚点：[kokonut-smooth-tab](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#kokonut-smooth-tab)
+
+标签指示器跟手拖拽并用弹簧归位，面板可滑动切换。比普通滑块 Tabs 更有物理感。
+
+链接：
+
+- [打开 KokonutUI Swipe Tabs 演示](https://kokonutui.com/docs/components/smooth-tab)（KokonutUI）
+
+### 提示词
+
+```
+【场景】食谱 App「步骤 / 食材 / 营养」三标签：指示器可拖，面板跟手，松手弹簧吸附。
+【触发】click、拖拽、左右键。
+【运动】弹簧指示器；面板与指示同步。reduced-motion 瞬时切。
+【不要】与普通 Tabs 无差别——必须有拖拽跟手与弹簧；面板内容要是真实食谱文案。
+```
+

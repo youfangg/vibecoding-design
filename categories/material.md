@@ -1,6 +1,6 @@
 # 光影与材质
 
-本类共 34 条，来自分册「[三维与光影材质](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2)」。在 `data/cases.json` 中对应 `category` 为 `material`。复制下方提示词即可用于 AI Coding。
+本类共 44 条，来自分册「[三维与光影材质](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2)」。在 `data/cases.json` 中对应 `category` 为 `material`。复制下方提示词即可用于 AI Coding。
 
 - [抖动揭示幕 / Dither Veil](#rb-dither-veil)
 - [电流边框 / Electric Border](#rb-electric-border)
@@ -39,6 +39,16 @@
 - [SDF 镜头模糊 / SDF Lens Blur](#sdf-lens-blur)
 - [色差位移图 / Chromatic Image](#aceternity-chromatic-image)
 
+- [光标聚光卡 / Magic Card](#magic-card)
+- [边框流光 / Shine Border](#magic-shine-border)
+- [霓虹渐变卡 / Neon Gradient Card](#magic-neon-gradient-card)
+- [液态玻璃边缘走马灯 / Flex Carousel](#rb-flex-carousel)
+- [跟手边框辉光 / Border Glow](#rb-border-glow)
+- [液态玻璃面板 / Glass Surface](#rb-glass-surface)
+- [刮开揭示文案卡 / Text Reveal Card](#aceternity-text-reveal-card)
+- [周缘走光边框 / Moving Border](#aceternity-moving-border)
+- [卡片聚光灯 / Card Spotlight](#aceternity-card-spotlight)
+- [眩光倾斜卡 / Glare Card](#aceternity-glare-card)
 ## 时装 Lookbook 悬停覆盖 / Lookbook Hover Effects
 
 <a id="lookbook-hover"></a>
@@ -1004,3 +1014,284 @@
 【运动】辉光贴合圆角，不要在拐角断开；跟随 80–150ms。亮度克制，深浅主题都要可见但不刺眼。
 【不要】与电流边框简单地重复成同一套火花；辉光泄漏到邻卡。reduced-motion 时改为静态细边，不再游走。
 ```
+
+## 光标聚光卡 / Magic Card
+
+<a id="magic-card"></a>
+
+- 来源：AI Coding
+- 作者：Magic UI
+- 日期：采集于 2026-12-05
+- 子类：跟随光标的卡面聚光
+- 触发：pointer move / hover
+- 技术栈：React / Tailwind / CSS variables
+- 官方演示：https://magicui.design/docs/components/magic-card
+- 分册锚点：[magic-card](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2#magic-card)
+
+卡片上有一束跟随指针的柔和聚光，边框在靠近时也被照亮。适合定价卡、功能卡在桌面端的材质反馈。
+
+链接：
+
+- [打开 Magic UI Magic Card 演示](https://magicui.design/docs/components/magic-card)（Magic UI）
+
+### 提示词
+
+```
+【场景】SaaS 定价页三张方案卡（入门 / 专业 / 团队），桌面端指针移入时卡面出现柔和径向聚光，边框同步提亮。
+【触发】pointer move（仅 fine pointer）；触控与键盘只保留 focus 描边。
+【运动】聚光中心跟手，120–180ms 平滑；离开后 200ms 淡出。reduced-motion 下只用静态边框高亮。
+【不要】挡住价格与 CTA；不要在移动端强制自定义光标；不要整页背景同时跟手。
+```
+
+## 边框流光 / Shine Border
+
+<a id="magic-shine-border"></a>
+
+- 来源：AI Coding
+- 作者：Magic UI
+- 日期：采集于 2026-12-05
+- 子类：边框流光
+- 触发：idle loop
+- 技术栈：React / Tailwind / CSS animation
+- 官方演示：https://magicui.design/docs/components/shine-border
+- 分册锚点：[magic-shine-border](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2#magic-shine-border)
+
+容器边框上有连续流光，用来标记「新」或「推荐」卡片，不抢正文。
+
+链接：
+
+- [打开 Magic UI Shine Border 演示](https://magicui.design/docs/components/shine-border)（Magic UI）
+
+### 提示词
+
+```
+【场景】应用商店「本周推荐」卡片：封面、标题、一句卖点；卡片外框有缓慢流光。
+【触发】idle；进入视口再开动画。
+【运动】流光沿边框 3–4s 一圈，亮度克制。reduced-motion 下用静态高亮边。
+【不要】大面积霓虹闪烁；不要让流光盖住封面图信息。
+```
+
+## 霓虹渐变卡 / Neon Gradient Card
+
+<a id="magic-neon-gradient-card"></a>
+
+- 来源：AI Coding
+- 作者：Magic UI
+- 日期：采集于 2026-12-05
+- 子类：霓虹渐变描边卡
+- 触发：idle / hover
+- 技术栈：React / Tailwind
+- 官方演示：https://magicui.design/docs/components/neon-gradient-card
+- 分册锚点：[magic-neon-gradient-card](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2#magic-neon-gradient-card)
+
+暗色卡片外圈有流动霓虹渐变，适合活动报名、限时权益或夜店/音乐站风格模块。
+
+链接：
+
+- [打开 Magic UI Neon Gradient Card 演示](https://magicui.design/docs/components/neon-gradient-card)（Magic UI）
+
+### 提示词
+
+```
+【场景】音乐发行页「午夜场次」票种卡：场次名、时间、余票；暗底外圈霓虹渐变缓慢流动。
+【触发】idle；悬停略提亮。
+【运动】渐变角位移 4–6s 一圈。reduced-motion 下静态双色描边。
+【不要】文字对比不足；不要整页多个高强度霓虹同时闪。
+```
+
+## 液态玻璃边缘走马灯 / Flex Carousel
+
+<a id="rb-flex-carousel"></a>
+
+- 来源：AI Coding
+- 作者：React Bits
+- 日期：采集于 2026-12-05
+- 子类：液态玻璃边缘图带
+- 触发：drag / scroll / idle
+- 技术栈：React / WebGL or CSS filter
+- 官方演示：https://www.reactbits.dev/components/flex-carousel
+- 分册锚点：[rb-flex-carousel](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2#rb-flex-carousel)
+
+无限图片横带在左右边缘流经一层液态玻璃折射，把材质和走马灯合成一种浏览感。
+
+链接：
+
+- [打开 React Bits Flex Carousel 演示](https://www.reactbits.dev/components/flex-carousel)（React Bits）
+
+### 提示词
+
+```
+【场景】家居品牌「本季布料」：色卡与面料图横滑，左右边缘像玻璃一样折射拖影。
+【触发】drag / 触控滑动；可自动缓动；悬停暂停。
+【运动】边缘折射跟手；主体图保持可读。reduced-motion 或弱 GPU 下取消折射，保留横滑。
+【不要】整页 WebGL 挡住正文；不要无替代操作的纯拖拽。
+```
+
+## 跟手边框辉光 / Border Glow
+
+<a id="rb-border-glow"></a>
+
+- 来源：AI Coding
+- 作者：React Bits
+- 日期：采集于 2026-12-05
+- 子类：跟手网格渐变边框
+- 触发：pointer move
+- 技术栈：React / CSS / Motion
+- 官方演示：https://www.reactbits.dev/components/border-glow
+- 分册锚点：[rb-border-glow](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2#rb-border-glow)
+
+边框上的网格渐变辉光跟随光标方向，靠近边缘时加强。比均匀流光更有方向感。
+
+链接：
+
+- [打开 React Bits Border Glow 演示](https://www.reactbits.dev/components/border-glow)（React Bits）
+
+### 提示词
+
+```
+【场景】设计工具落地页「模板卡」：指针靠近哪一侧，那一侧边框辉光更亮。
+【触发】pointer move（fine pointer）；触控用静态柔光边。
+【运动】辉光方向 100–160ms 跟随。reduced-motion 下静态。
+【不要】与 Magic Card 聚光重复堆叠；控制亮度以免糊字。
+```
+
+## 液态玻璃面板 / Glass Surface
+
+<a id="rb-glass-surface"></a>
+
+- 来源：AI Coding
+- 作者：React Bits
+- 日期：采集于 2026-12-05
+- 子类：折射背景的液态玻璃
+- 触发：pointer / idle
+- 技术栈：React / WebGL or SVG filter
+- 官方演示：https://www.reactbits.dev/components/glass-surface
+- 分册锚点：[rb-glass-surface](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2#rb-glass-surface)
+
+苹果风液态玻璃面板，折射背后的标题或图片，可做成圆角条或 logo 形。
+
+链接：
+
+- [打开 React Bits Glass Surface 演示](https://www.reactbits.dev/components/glass-surface)（React Bits）
+
+### 提示词
+
+```
+【场景】系统设置浮层：半透明玻璃条叠在壁纸式渐变上，条内是「显示与亮度」开关行；指针移动时折射轻微偏移。
+【触发】pointer（可选）；idle 微扰动可关。
+【运动】折射强度克制；文字始终清晰。reduced-motion / 弱设备用半透明模糊回退。
+【不要】挡住正文可读性；不要整页全是玻璃。
+```
+
+## 刮开揭示文案卡 / Text Reveal Card
+
+<a id="aceternity-text-reveal-card"></a>
+
+- 来源：AI Coding
+- 作者：Aceternity UI
+- 日期：采集于 2026-12-05
+- 子类：指针刮开揭示文案
+- 触发：pointer move
+- 技术栈：React / Tailwind
+- 官方演示：https://ui.aceternity.com/components/text-reveal-card
+- 分册锚点：[aceternity-text-reveal-card](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2#aceternity-text-reveal-card)
+
+指针划过卡片底部时揭示隐藏文案，像刮开涂层。适合彩蛋句或「真正的卖点」。
+
+链接：
+
+- [打开 Aceternity Text Reveal Card 演示](https://ui.aceternity.com/components/text-reveal-card)（Aceternity UI）
+
+### 提示词
+
+```
+【场景】咖啡订阅卡表面写「普通美式」，指针刮过底部揭示「其实是产地直送的浅烘焙」。
+【触发】pointer move；触控用点按切换揭示。
+【运动】揭示跟随指针轨迹或径向范围。reduced-motion 下按钮「显示完整说明」。
+【不要】关键价格只藏在刮层里；要有非指针替代。
+```
+
+## 周缘走光边框 / Moving Border
+
+<a id="aceternity-moving-border"></a>
+
+- 来源：AI Coding
+- 作者：Aceternity UI
+- 日期：采集于 2026-12-05
+- 子类：SVG 路径周缘走光
+- 触发：idle loop
+- 技术栈：React / SVG / Tailwind
+- 官方演示：https://ui.aceternity.com/components/moving-border
+- 分册锚点：[aceternity-moving-border](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2#aceternity-moving-border)
+
+亮点沿任意圆角的 SVG 路径绕边行走，适合按钮或特色卡。与 Shimmer Button 相近但更偏描边几何。
+
+链接：
+
+- [打开 Aceternity Moving Border 演示](https://ui.aceternity.com/components/moving-border)（Aceternity UI）
+
+### 提示词
+
+```
+【场景】AI 工具「生成」主按钮：亮点沿圆角矩形边框行走。
+【触发】idle；加载中可加快。
+【运动】沿 path 循环 2–3s。reduced-motion 静态描边。
+【不要】与 Shimmer Button 无差别复制——本条强调 SVG path 适配任意半径。
+```
+
+## 卡片聚光灯 / Card Spotlight
+
+<a id="aceternity-card-spotlight"></a>
+
+- 来源：AI Coding
+- 作者：Aceternity UI
+- 日期：采集于 2026-12-05
+- 子类：卡内径向聚光
+- 触发：pointer move
+- 技术栈：React / Tailwind
+- 官方演示：https://ui.aceternity.com/components/card-spotlight
+- 分册锚点：[aceternity-card-spotlight](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2#aceternity-card-spotlight)
+
+卡片内部径向聚光跟随指针，强调内容区块而不是边框。
+
+链接：
+
+- [打开 Aceternity Card Spotlight 演示](https://ui.aceternity.com/components/card-spotlight)（Aceternity UI）
+
+### 提示词
+
+```
+【场景】文档首页三张能力卡（检索 / 编排 / 发布），指针在卡内移动时内部聚光跟随。
+【触发】pointer move。
+【运动】聚光柔和、不刺眼。reduced-motion 静态微光。
+【不要】与 Magic Card 文案完全重复——本条聚焦「卡内内容照明」，Magic Card 可偏边框高亮。
+```
+
+## 眩光倾斜卡 / Glare Card
+
+<a id="aceternity-glare-card"></a>
+
+- 来源：AI Coding
+- 作者：Aceternity UI
+- 日期：采集于 2026-12-05
+- 子类：倾斜眩光卡
+- 触发：pointer move
+- 技术栈：React / CSS
+- 官方演示：https://ui.aceternity.com/components/glare-card
+- 分册锚点：[aceternity-glare-card](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2#aceternity-glare-card)
+
+卡片随指针倾斜并扫过一道眩光，偏收藏卡/会员卡质感。
+
+链接：
+
+- [打开 Aceternity Glare Card 演示](https://ui.aceternity.com/components/glare-card)（Aceternity UI）
+
+### 提示词
+
+```
+【场景】会员体系「年度会员卡」：姓名、等级、有效期；指针移动时轻微倾斜并扫眩光。
+【触发】pointer move；触控静态眩光纹理。
+【运动】倾斜限幅；眩光跟手。reduced-motion 无倾斜。
+【不要】与 Profile Card 全息箔混为一谈——本条是透明眩光层。
+```
+

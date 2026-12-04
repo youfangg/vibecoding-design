@@ -61,7 +61,7 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const narrowQuery = window.matchMedia("(max-width: 1099px)");
 
-  let state = { q: "", cat: "", src: "", view: "", id: "" };
+  let state = { q: "", cat: "", src: "", view: "", fresh: "", id: "" };
   let lastId = null;
   let booted = false;
   let savedScroll = 0;
@@ -101,10 +101,15 @@
     return query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   }
 
+  function isFresh(item) {
+    return String(item.date || "").indexOf("2026-12-05") !== -1;
+  }
+
   function matches(item, filter) {
     if (filter.cat && item.category !== filter.cat) return false;
     if (filter.src && item.source !== filter.src) return false;
     if (filter.view && previewRecord(item).status !== filter.view) return false;
+    if (filter.fresh === "1" && !isFresh(item)) return false;
     return filter.qToks.every(function (token) { return item.hay.includes(token); });
   }
 
@@ -242,6 +247,7 @@
       cat: params.get("cat") || "",
       src: params.get("src") || "",
       view: params.get("view") || "",
+      fresh: params.get("fresh") === "1" ? "1" : "",
       id: id
     };
   }
@@ -250,6 +256,7 @@
     if (next.cat && !catIds.has(next.cat)) next.cat = "";
     if (next.src && !srcIds.has(next.src)) next.src = "";
     if (next.view && next.view !== "ready" && next.view !== "review" && next.view !== "todo") next.view = "";
+    if (next.fresh !== "1") next.fresh = "";
     if (next.id && !byId.has(next.id)) next.id = "";
     return next;
   }
@@ -262,6 +269,7 @@
     if (state.cat) params.set("cat", state.cat);
     if (state.src) params.set("src", state.src);
     if (state.view) params.set("view", state.view);
+    if (state.fresh === "1") params.set("fresh", "1");
     url.search = params.toString();
     url.hash = state.id || "";
     const next = url.pathname + url.search + url.hash;
@@ -288,6 +296,12 @@
     [["", "全部"], ["ready", "已实现"], ["review", "待核验"], ["todo", "待实现"]].forEach(function (item) {
       viewsEl.append(navButton(item[0], item[1], "view"));
     });
+    const freshBtn = document.createElement("button");
+    freshBtn.type = "button";
+    freshBtn.className = "chip fresh-item";
+    freshBtn.dataset.fresh = "1";
+    freshBtn.append(el("span", "chip-label", "新入库"), el("span", "nav-count", ""));
+    viewsEl.append(freshBtn);
     sourcesEl.append(navButton("", "全部", "src"));
     taxonomy.sources.forEach(function (source) {
       sourcesEl.append(navButton(source.id, source.label, "src"));
@@ -389,9 +403,67 @@
     hit.className = "card-hit";
     hit.dataset.open = item.id;
     hit.setAttribute("aria-labelledby", titleId + " " + metaId + " " + statusId);
+    caption.append(hit);
 
-    card.append(stage, caption, hit);
+    const tryable = rec.src && (item.category === "gesture" || item.category === "micro" || item.category === "cursor");
+    const hands = /pointer|hover|drag|click|keyboard|press|swipe|scrub|proximity|hold|tap|focus|scroll/i.test(item.trigger || "");
+    if (tryable) {
+      stage.dataset.try = "1";
+      const tryBtn = document.createElement("button");
+      tryBtn.type = "button";
+      tryBtn.className = "stage-try";
+      tryBtn.textContent = "轻点试玩";
+      tryBtn.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        beginTry(stage);
+      });
+      const done = document.createElement("button");
+      done.type = "button";
+      done.className = "stage-done";
+      done.textContent = "结束试玩";
+      done.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        endTry(stage);
+      });
+      stage.addEventListener("pointerleave", function (event) {
+        if (event.pointerType === "touch") return;
+        endTry(stage);
+      });
+      stage.append(tryBtn, done);
+    } else if (rec.src) {
+      const openStage = document.createElement("button");
+      openStage.type = "button";
+      openStage.className = "stage-open";
+      openStage.dataset.open = item.id;
+      openStage.tabIndex = -1;
+      openStage.setAttribute("aria-hidden", "true");
+      if (hands) openStage.textContent = "需打开详情体验";
+      stage.append(openStage);
+    }
+
+    card.append(stage, caption);
     return card;
+  }
+
+  function beginTry(stage) {
+    stage.classList.add("is-trying");
+    const frame = stage.querySelector("iframe");
+    if (!frame) return;
+    frame.classList.add("is-live");
+    frame.tabIndex = 0;
+    frame.removeAttribute("aria-hidden");
+  }
+
+  function endTry(stage) {
+    if (!stage.classList.contains("is-trying")) return;
+    stage.classList.remove("is-trying");
+    const frame = stage.querySelector("iframe");
+    if (!frame) return;
+    frame.classList.remove("is-live");
+    frame.tabIndex = -1;
+    frame.setAttribute("aria-hidden", "true");
   }
 
   function renderGallery(items, groups, qToks) {
@@ -587,8 +659,8 @@
     aboutEl.append(el("h2", null, "怎么用这份画廊"));
     const steps = el("ol", "steps");
     [
-      ["看效果", "画廊只播放已经做成的本地参考组件。没做完的标成待实现或待核验。"],
-      ["打开", "案例页放的是同一套本地组件。官方地址只在新标签页打开，不会嵌进画面。"],
+      ["看效果", "画廊播放站内参考组件。手势、微交互和光标可以轻点预览试玩；其余需要动手的会标明「需打开详情体验」。"],
+      ["打开", "点卡片标题进入详情。官方地址只在新标签页打开，不会嵌进画面。"],
       ["复制", "提示词保持原文。提示词里的品牌、价格和数字是示例，不是外部统计。"]
     ].forEach(function (step) {
       const li = el("li");
@@ -645,6 +717,11 @@
     frame.tabIndex = -1;
     frame.setAttribute("aria-hidden", "true");
     frame.setAttribute("scrolling", "no");
+    if (host.classList.contains("is-trying")) {
+      frame.classList.add("is-live");
+      frame.tabIndex = 0;
+      frame.removeAttribute("aria-hidden");
+    }
     frame.addEventListener("load", function () { host.classList.add("is-ready"); });
     applyLocalFrame(frame, src, host.dataset.caseTitle || "");
     host.appendChild(frame);
@@ -709,13 +786,13 @@
   function render() {
     const wasReading = document.body.classList.contains("is-reading");
     const qToks = tokensOf(state.q);
-    const filter = { qToks: qToks, cat: state.cat, src: state.src, view: state.view };
+    const filter = { qToks: qToks, cat: state.cat, src: state.src, view: state.view, fresh: state.fresh };
     const filtered = ordered.filter(function (item) { return matches(item, filter); });
     const groups = groupCases(filtered);
     const flat = flatten(groups);
     const willRead = Boolean(state.id);
     const changed = lastId !== state.id;
-    const filtering = Boolean(state.q || state.cat || state.src || state.view);
+    const filtering = Boolean(state.q || state.cat || state.src || state.view || state.fresh === "1");
     const previewableShown = filtered.filter(isReady).length;
 
     if (q.value !== state.q) q.value = state.q;
@@ -723,25 +800,34 @@
       ? filtered.length + " / " + ordered.length + " 条 · " + previewableShown + " 已实现"
       : ordered.length + " 条 · " + previewableTotal + " 已实现";
     clearBtn.hidden = !filtering;
-    leadEl.textContent = "这些是按案例说明独立做的参考组件，不是官方演示的逐像素复刻。范围没对齐的标成待核验。";
+    leadEl.textContent = "这些是按案例说明独立做的参考组件，不是官方演示的逐像素复刻。手势、微交互和光标可以在预览里试玩，点标题进入详情。";
     document.getElementById("mast-count").textContent = String(taxonomy.total);
     document.getElementById("mast-previewable").textContent = previewableTotal + " 已实现";
     document.getElementById("mast-date").textContent = taxonomy.asOf;
     updateNav(catsEl, "cat", state.cat, function (id) {
       return ordered.filter(function (item) {
-        return matches(item, { qToks: qToks, cat: id, src: state.src, view: state.view });
+        return matches(item, { qToks: qToks, cat: id, src: state.src, view: state.view, fresh: state.fresh });
       }).length;
     });
     updateNav(viewsEl, "view", state.view, function (id) {
       return ordered.filter(function (item) {
-        return matches(item, { qToks: qToks, cat: state.cat, src: state.src, view: id });
+        return matches(item, { qToks: qToks, cat: state.cat, src: state.src, view: id, fresh: state.fresh });
       }).length;
     });
     updateNav(sourcesEl, "src", state.src, function (id) {
       return ordered.filter(function (item) {
-        return matches(item, { qToks: qToks, cat: state.cat, src: id, view: state.view });
+        return matches(item, { qToks: qToks, cat: state.cat, src: id, view: state.view, fresh: state.fresh });
       }).length;
     });
+    const freshBtn = viewsEl.querySelector("[data-fresh]");
+    if (freshBtn) {
+      const freshCount = ordered.filter(function (item) {
+        return isFresh(item) && matches(item, { qToks: qToks, cat: state.cat, src: state.src, view: state.view, fresh: "" });
+      }).length;
+      freshBtn.classList.toggle("is-active", state.fresh === "1");
+      freshBtn.setAttribute("aria-pressed", state.fresh === "1" ? "true" : "false");
+      freshBtn.querySelector(".nav-count").textContent = String(freshCount);
+    }
 
     stopCardPreviews();
     renderGallery(filtered, groups, qToks);
@@ -851,9 +937,16 @@
     state.cat = "";
     state.src = "";
     state.view = "";
+    state.fresh = "";
     commit("replace");
   });
   viewsEl.addEventListener("click", function (event) {
+    const fresh = event.target.closest("[data-fresh]");
+    if (fresh) {
+      state.fresh = state.fresh === "1" ? "" : "1";
+      commit("replace");
+      return;
+    }
     const button = event.target.closest("[data-view]");
     if (!button) return;
     const id = button.dataset.view;
@@ -895,7 +988,7 @@
   });
   document.querySelector(".brand").addEventListener("click", function (event) {
     event.preventDefault();
-    state = { q: "", cat: "", src: "", view: "", id: "" };
+    state = { q: "", cat: "", src: "", view: "", fresh: "", id: "" };
     commit("push");
   });
   document.addEventListener("keydown", function (event) {

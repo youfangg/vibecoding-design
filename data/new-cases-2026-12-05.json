@@ -1,0 +1,982 @@
+[
+  {
+    "id": "magic-marquee",
+    "title": "评价双行跑马灯 / Marquee",
+    "category": "layout",
+    "categoryLabel": "导航与布局变形",
+    "subcategory": "无限评价跑马灯",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "Magic UI",
+    "date": "采集于 2026-12-05",
+    "trigger": "idle loop / hover pause",
+    "stack": "React / Tailwind / CSS animation",
+    "description": "两行用户评价卡反向无缝滚动，悬停暂停，两侧用渐变遮罩收口。比三维跑马灯更轻，是落地页社会证明的标准手法。",
+    "prompt": "【场景】独立开发者工具落地页「用户怎么说」区：两行评价卡（头像、昵称、一句话），横向无缝滚动。\n【触发】进入视口后 idle 循环；悬停或键盘聚焦暂停。\n【运动】两行反向、时长约 20s 一圈，无缝拼接；左右各约 25% 宽渐变遮罩。reduced-motion 下静态展示前 4 条。\n【不要】嵌第三方网页；评价文案用真实产品口吻，不要 Lorem；不要与 3D Marquee 混用同一段。",
+    "links": [
+      {
+        "title": "打开 Magic UI Marquee 演示",
+        "href": "https://magicui.design/docs/components/marquee",
+        "site": "Magic UI"
+      }
+    ],
+    "officialDemoUrl": "https://magicui.design/docs/components/marquee",
+    "originalUrl": null,
+    "volume": "gesture",
+    "volumeTitle": "手势、导航与微交互",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#magic-marquee"
+  },
+  {
+    "id": "magic-card",
+    "title": "光标聚光卡 / Magic Card",
+    "category": "material",
+    "categoryLabel": "光影与材质",
+    "subcategory": "跟随光标的卡面聚光",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "Magic UI",
+    "date": "采集于 2026-12-05",
+    "trigger": "pointer move / hover",
+    "stack": "React / Tailwind / CSS variables",
+    "description": "卡片上有一束跟随指针的柔和聚光，边框在靠近时也被照亮。适合定价卡、功能卡在桌面端的材质反馈。",
+    "prompt": "【场景】SaaS 定价页三张方案卡（入门 / 专业 / 团队），桌面端指针移入时卡面出现柔和径向聚光，边框同步提亮。\n【触发】pointer move（仅 fine pointer）；触控与键盘只保留 focus 描边。\n【运动】聚光中心跟手，120–180ms 平滑；离开后 200ms 淡出。reduced-motion 下只用静态边框高亮。\n【不要】挡住价格与 CTA；不要在移动端强制自定义光标；不要整页背景同时跟手。",
+    "links": [
+      {
+        "title": "打开 Magic UI Magic Card 演示",
+        "href": "https://magicui.design/docs/components/magic-card",
+        "site": "Magic UI"
+      }
+    ],
+    "officialDemoUrl": "https://magicui.design/docs/components/magic-card",
+    "originalUrl": null,
+    "volume": "space",
+    "volumeTitle": "三维与光影材质",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2#magic-card"
+  },
+  {
+    "id": "magic-shimmer-button",
+    "title": "周缘扫光按钮 / Shimmer Button",
+    "category": "micro",
+    "categoryLabel": "微交互反馈",
+    "subcategory": "周缘扫光 CTA",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "Magic UI",
+    "date": "采集于 2026-12-05",
+    "trigger": "idle loop / hover",
+    "stack": "React / Tailwind / CSS animation",
+    "description": "主按钮周缘有一道扫光沿边界旅行。比整钮闪烁更克制，适合英雄区唯一 CTA。",
+    "prompt": "【场景】课程站英雄区主按钮「预约试听」，深色底，周缘一道浅色扫光沿圆角矩形边界循环。\n【触发】idle 循环；悬停略加快或提高对比。\n【运动】扫光沿 perimeter 约 2–3s 一圈；按下有 80–120ms 压下。reduced-motion 下静止描边。\n【不要】多个按钮同时扫光；不要用整钮闪烁代替周缘光；不要遮挡按钮文字对比度。",
+    "links": [
+      {
+        "title": "打开 Magic UI Shimmer Button 演示",
+        "href": "https://magicui.design/docs/components/shimmer-button",
+        "site": "Magic UI"
+      }
+    ],
+    "officialDemoUrl": "https://magicui.design/docs/components/shimmer-button",
+    "originalUrl": null,
+    "volume": "gesture",
+    "volumeTitle": "手势、导航与微交互",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#magic-shimmer-button"
+  },
+  {
+    "id": "magic-shine-border",
+    "title": "边框流光 / Shine Border",
+    "category": "material",
+    "categoryLabel": "光影与材质",
+    "subcategory": "边框流光",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "Magic UI",
+    "date": "采集于 2026-12-05",
+    "trigger": "idle loop",
+    "stack": "React / Tailwind / CSS animation",
+    "description": "容器边框上有连续流光，用来标记「新」或「推荐」卡片，不抢正文。",
+    "prompt": "【场景】应用商店「本周推荐」卡片：封面、标题、一句卖点；卡片外框有缓慢流光。\n【触发】idle；进入视口再开动画。\n【运动】流光沿边框 3–4s 一圈，亮度克制。reduced-motion 下用静态高亮边。\n【不要】大面积霓虹闪烁；不要让流光盖住封面图信息。",
+    "links": [
+      {
+        "title": "打开 Magic UI Shine Border 演示",
+        "href": "https://magicui.design/docs/components/shine-border",
+        "site": "Magic UI"
+      }
+    ],
+    "officialDemoUrl": "https://magicui.design/docs/components/shine-border",
+    "originalUrl": null,
+    "volume": "space",
+    "volumeTitle": "三维与光影材质",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2#magic-shine-border"
+  },
+  {
+    "id": "magic-file-tree",
+    "title": "文件树展开 / File Tree",
+    "category": "layout",
+    "categoryLabel": "导航与布局变形",
+    "subcategory": "目录树展开收起",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "Magic UI",
+    "date": "采集于 2026-12-05",
+    "trigger": "click / keyboard",
+    "stack": "React / Tailwind",
+    "description": "可展开的文件夹树，用来展示项目结构或文档目录。强调高度动画与选中态，而不是装饰性粒子。",
+    "prompt": "【场景】开发者文档侧栏：展示 monorepo 目录（apps/web、packages/ui、README）。点击文件夹展开/收起，当前文件高亮。\n【触发】click 与 Enter/Space；箭头键在可见节点间移动。\n【运动】子树高度 180–260ms 缓动展开；图标旋转对齐。reduced-motion 下瞬时开关。\n【不要】每次展开播粒子；不要假数据用 file1/file2；节点名要像真实仓库。",
+    "links": [
+      {
+        "title": "打开 Magic UI File Tree 演示",
+        "href": "https://magicui.design/docs/components/file-tree",
+        "site": "Magic UI"
+      }
+    ],
+    "officialDemoUrl": "https://magicui.design/docs/components/file-tree",
+    "originalUrl": null,
+    "volume": "gesture",
+    "volumeTitle": "手势、导航与微交互",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#magic-file-tree"
+  },
+  {
+    "id": "magic-code-comparison",
+    "title": "代码前后对比 / Code Comparison",
+    "category": "layout",
+    "categoryLabel": "导航与布局变形",
+    "subcategory": "双栏代码对比",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "Magic UI",
+    "date": "采集于 2026-12-05",
+    "trigger": "in-view / idle",
+    "stack": "React / Tailwind",
+    "description": "并排展示改前改后代码片段，适合迁移指南、重构说明或「一行配置替代一堆样板」。",
+    "prompt": "【场景】组件库文档「迁移到 v2」：左栏旧 API 调用，右栏新 API；语法高亮，差异行轻量标色。\n【触发】in-view 一次入场；可选切换「只看差异」。\n【运动】两栏错开 40–80ms 淡入上移；差异行背景轻闪一次。reduced-motion 下静态双栏。\n【不要】用无意义伪代码；左右要语义对应；不要自动滚动抢走阅读。",
+    "links": [
+      {
+        "title": "打开 Magic UI Code Comparison 演示",
+        "href": "https://magicui.design/docs/components/code-comparison",
+        "site": "Magic UI"
+      }
+    ],
+    "officialDemoUrl": "https://magicui.design/docs/components/code-comparison",
+    "originalUrl": null,
+    "volume": "gesture",
+    "volumeTitle": "手势、导航与微交互",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#magic-code-comparison"
+  },
+  {
+    "id": "magic-progressive-blur",
+    "title": "滚动渐隐模糊 / Progressive Blur",
+    "category": "scroll",
+    "categoryLabel": "滚动叙事",
+    "subcategory": "边缘渐隐模糊",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "Magic UI",
+    "date": "采集于 2026-12-05",
+    "trigger": "scroll",
+    "stack": "React / Tailwind / CSS mask",
+    "description": "可滚动列表或长文在顶端/底端叠一层渐进模糊，提示还有内容，比硬切阴影更柔。",
+    "prompt": "【场景】移动端歌单抽屉：长列表上下边缘有渐进模糊，滑到底模糊消失。\n【触发】scroll；内容不足一屏时不显示模糊。\n【运动】模糊带高度约 48–72px，随滚动位置显隐。reduced-motion 可用实色渐变代替模糊。\n【不要】模糊盖住当前焦点行；不要整页高斯糊；弱设备回退到渐变遮罩。",
+    "links": [
+      {
+        "title": "打开 Magic UI Progressive Blur 演示",
+        "href": "https://magicui.design/docs/components/progressive-blur",
+        "site": "Magic UI"
+      }
+    ],
+    "officialDemoUrl": "https://magicui.design/docs/components/progressive-blur",
+    "originalUrl": null,
+    "volume": "scroll",
+    "volumeTitle": "滚动叙事与页面转场",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/0997f84d-dc82-4e9c-8b53-87bd4e3f697a",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/0997f84d-dc82-4e9c-8b53-87bd4e3f697a#magic-progressive-blur"
+  },
+  {
+    "id": "magic-neon-gradient-card",
+    "title": "霓虹渐变卡 / Neon Gradient Card",
+    "category": "material",
+    "categoryLabel": "光影与材质",
+    "subcategory": "霓虹渐变描边卡",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "Magic UI",
+    "date": "采集于 2026-12-05",
+    "trigger": "idle / hover",
+    "stack": "React / Tailwind",
+    "description": "暗色卡片外圈有流动霓虹渐变，适合活动报名、限时权益或夜店/音乐站风格模块。",
+    "prompt": "【场景】音乐发行页「午夜场次」票种卡：场次名、时间、余票；暗底外圈霓虹渐变缓慢流动。\n【触发】idle；悬停略提亮。\n【运动】渐变角位移 4–6s 一圈。reduced-motion 下静态双色描边。\n【不要】文字对比不足；不要整页多个高强度霓虹同时闪。",
+    "links": [
+      {
+        "title": "打开 Magic UI Neon Gradient Card 演示",
+        "href": "https://magicui.design/docs/components/neon-gradient-card",
+        "site": "Magic UI"
+      }
+    ],
+    "officialDemoUrl": "https://magicui.design/docs/components/neon-gradient-card",
+    "originalUrl": null,
+    "volume": "space",
+    "volumeTitle": "三维与光影材质",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2#magic-neon-gradient-card"
+  },
+  {
+    "id": "magic-hero-video-dialog",
+    "title": "英雄视频对话框 / Hero Video Dialog",
+    "category": "transition",
+    "categoryLabel": "过渡与页面切换",
+    "subcategory": "缩略图开成视频模态",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "Magic UI",
+    "date": "采集于 2026-12-05",
+    "trigger": "click / keyboard",
+    "stack": "React / Tailwind / Motion",
+    "description": "英雄区视频缩略图一点开成模态播放器，带共享布局感的放大。适合产品演示与课程预告。",
+    "prompt": "【场景】在线课程首页：封面「3 分钟看懂本课」缩略图，点开放大为模态视频（可用无声海报+播放控件示意）。\n【触发】click / Enter；Esc 与遮罩关闭；打开期间锁背景滚动与外部点击。\n【运动】缩略图到模态 280–380ms 共享布局缩放；关闭原路返回。reduced-motion 下淡入模态。\n【不要】自动外链真视频广告；不要转场中可点背后按钮；保留关闭按钮与焦点陷阱。",
+    "links": [
+      {
+        "title": "打开 Magic UI Hero Video Dialog 演示",
+        "href": "https://magicui.design/docs/components/hero-video-dialog",
+        "site": "Magic UI"
+      }
+    ],
+    "officialDemoUrl": "https://magicui.design/docs/components/hero-video-dialog",
+    "originalUrl": null,
+    "volume": "scroll",
+    "volumeTitle": "滚动叙事与页面转场",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/0997f84d-dc82-4e9c-8b53-87bd4e3f697a",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/0997f84d-dc82-4e9c-8b53-87bd4e3f697a#magic-hero-video-dialog"
+  },
+  {
+    "id": "magic-interactive-hover-button",
+    "title": "交互悬停按钮 / Interactive Hover Button",
+    "category": "micro",
+    "categoryLabel": "微交互反馈",
+    "subcategory": "悬停换层按钮",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "Magic UI",
+    "date": "采集于 2026-12-05",
+    "trigger": "hover / focus",
+    "stack": "React / Tailwind",
+    "description": "按钮悬停时文字与图标层交换或滑入，形成明确的「可点」反馈，比单纯变色更有层次。",
+    "prompt": "【场景】电商详情「加入购物车」：默认显示价格短句，悬停滑入「加入购物袋」与小图标。\n【触发】hover / focus-visible；触控用按下态。\n【运动】层切换 180–240ms；不要弹跳过度。reduced-motion 下瞬时换文案。\n【不要】悬停才出现唯一关键信息；默认态就要可读；不要与周缘扫光按钮叠满特效。",
+    "links": [
+      {
+        "title": "打开 Magic UI Interactive Hover Button 演示",
+        "href": "https://magicui.design/docs/components/interactive-hover-button",
+        "site": "Magic UI"
+      }
+    ],
+    "officialDemoUrl": "https://magicui.design/docs/components/interactive-hover-button",
+    "originalUrl": null,
+    "volume": "gesture",
+    "volumeTitle": "手势、导航与微交互",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#magic-interactive-hover-button"
+  },
+  {
+    "id": "rb-circular-carousel",
+    "title": "三维圆环走马灯 / Circular Carousel",
+    "category": "flip3d",
+    "categoryLabel": "翻转与 3D",
+    "subcategory": "可拖拽三维圆环画廊",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "React Bits",
+    "date": "采集于 2026-12-05",
+    "trigger": "drag / click / keyboard",
+    "stack": "React / Three-ish / Motion",
+    "description": "图片排成可弯曲的三维环，带惯性拖拽、吸附与点击聚焦。比平面弧形画廊更有景深。",
+    "prompt": "【场景】独立摄影师作品集：12 张成片围成圆环，拖拽旋转，点击一张拉近并显示标题与拍摄地。\n【触发】drag 惯性；click 聚焦；左右键切换；提供「平面列表」回退。\n【运动】环有弯曲与景深；松手吸附到最近卡；聚焦 300–450ms。reduced-motion 下平面条带。\n【不要】挡住导航文字；弱设备降到 2D；不要逐像素复刻官方贴图。",
+    "links": [
+      {
+        "title": "打开 React Bits Circular Carousel 演示",
+        "href": "https://www.reactbits.dev/components/circular-carousel",
+        "site": "React Bits"
+      }
+    ],
+    "officialDemoUrl": "https://www.reactbits.dev/components/circular-carousel",
+    "originalUrl": null,
+    "volume": "space",
+    "volumeTitle": "三维与光影材质",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2#rb-circular-carousel"
+  },
+  {
+    "id": "rb-flex-carousel",
+    "title": "液态玻璃边缘走马灯 / Flex Carousel",
+    "category": "material",
+    "categoryLabel": "光影与材质",
+    "subcategory": "液态玻璃边缘图带",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "React Bits",
+    "date": "采集于 2026-12-05",
+    "trigger": "drag / scroll / idle",
+    "stack": "React / WebGL or CSS filter",
+    "description": "无限图片横带在左右边缘流经一层液态玻璃折射，把材质和走马灯合成一种浏览感。",
+    "prompt": "【场景】家居品牌「本季布料」：色卡与面料图横滑，左右边缘像玻璃一样折射拖影。\n【触发】drag / 触控滑动；可自动缓动；悬停暂停。\n【运动】边缘折射跟手；主体图保持可读。reduced-motion 或弱 GPU 下取消折射，保留横滑。\n【不要】整页 WebGL 挡住正文；不要无替代操作的纯拖拽。",
+    "links": [
+      {
+        "title": "打开 React Bits Flex Carousel 演示",
+        "href": "https://www.reactbits.dev/components/flex-carousel",
+        "site": "React Bits"
+      }
+    ],
+    "officialDemoUrl": "https://www.reactbits.dev/components/flex-carousel",
+    "originalUrl": null,
+    "volume": "space",
+    "volumeTitle": "三维与光影材质",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2#rb-flex-carousel"
+  },
+  {
+    "id": "rb-border-glow",
+    "title": "跟手边框辉光 / Border Glow",
+    "category": "material",
+    "categoryLabel": "光影与材质",
+    "subcategory": "跟手网格渐变边框",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "React Bits",
+    "date": "采集于 2026-12-05",
+    "trigger": "pointer move",
+    "stack": "React / CSS / Motion",
+    "description": "边框上的网格渐变辉光跟随光标方向，靠近边缘时加强。比均匀流光更有方向感。",
+    "prompt": "【场景】设计工具落地页「模板卡」：指针靠近哪一侧，那一侧边框辉光更亮。\n【触发】pointer move（fine pointer）；触控用静态柔光边。\n【运动】辉光方向 100–160ms 跟随。reduced-motion 下静态。\n【不要】与 Magic Card 聚光重复堆叠；控制亮度以免糊字。",
+    "links": [
+      {
+        "title": "打开 React Bits Border Glow 演示",
+        "href": "https://www.reactbits.dev/components/border-glow",
+        "site": "React Bits"
+      }
+    ],
+    "officialDemoUrl": "https://www.reactbits.dev/components/border-glow",
+    "originalUrl": null,
+    "volume": "space",
+    "volumeTitle": "三维与光影材质",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2#rb-border-glow"
+  },
+  {
+    "id": "rb-counter",
+    "title": "里程表翻数 / Counter",
+    "category": "dataviz",
+    "categoryLabel": "数据可视化动效",
+    "subcategory": "里程表式翻数",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "React Bits",
+    "date": "采集于 2026-12-05",
+    "trigger": "in-view / data change",
+    "stack": "React / Motion",
+    "description": "数字如里程表逐位滚动到新值，支持货币与分隔符。比单纯 Number Ticker 更强调位间翻滚。",
+    "prompt": "【场景】财务看板「本月收款」：¥128,460 进入视口时各位翻滚到位；筛选日期后再次翻到新值。\n【触发】in-view 一次；数据变更再次播放。\n【运动】每位独立滚动 400–700ms，高位可略晚。reduced-motion 下直接落值。\n【不要】与 Sliding Number / Number Ticker 文案混用同一机制名；长正文旁不要持续翻滚。",
+    "links": [
+      {
+        "title": "打开 React Bits Counter 演示",
+        "href": "https://www.reactbits.dev/components/counter",
+        "site": "React Bits"
+      }
+    ],
+    "officialDemoUrl": "https://www.reactbits.dev/components/counter",
+    "originalUrl": null,
+    "volume": "loading",
+    "volumeTitle": "加载与数据可视化",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/673e7354-127e-4d15-a31c-4b219a01ee8a",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/673e7354-127e-4d15-a31c-4b219a01ee8a#rb-counter"
+  },
+  {
+    "id": "rb-glass-surface",
+    "title": "液态玻璃面板 / Glass Surface",
+    "category": "material",
+    "categoryLabel": "光影与材质",
+    "subcategory": "折射背景的液态玻璃",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "React Bits",
+    "date": "采集于 2026-12-05",
+    "trigger": "pointer / idle",
+    "stack": "React / WebGL or SVG filter",
+    "description": "苹果风液态玻璃面板，折射背后的标题或图片，可做成圆角条或 logo 形。",
+    "prompt": "【场景】系统设置浮层：半透明玻璃条叠在壁纸式渐变上，条内是「显示与亮度」开关行；指针移动时折射轻微偏移。\n【触发】pointer（可选）；idle 微扰动可关。\n【运动】折射强度克制；文字始终清晰。reduced-motion / 弱设备用半透明模糊回退。\n【不要】挡住正文可读性；不要整页全是玻璃。",
+    "links": [
+      {
+        "title": "打开 React Bits Glass Surface 演示",
+        "href": "https://www.reactbits.dev/components/glass-surface",
+        "site": "React Bits"
+      }
+    ],
+    "officialDemoUrl": "https://www.reactbits.dev/components/glass-surface",
+    "originalUrl": null,
+    "volume": "space",
+    "volumeTitle": "三维与光影材质",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2#rb-glass-surface"
+  },
+  {
+    "id": "rb-logo-loop",
+    "title": "品牌标识循环 / Logo Loop",
+    "category": "layout",
+    "categoryLabel": "导航与布局变形",
+    "subcategory": "品牌 logo 无缝循环",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "React Bits",
+    "date": "采集于 2026-12-05",
+    "trigger": "idle loop / hover pause",
+    "stack": "React / CSS animation",
+    "description": "技术栈或合作品牌 logo 无缝横向循环，悬停暂停。比评价跑马灯更偏「信任条」。",
+    "prompt": "【场景】B2B 落地页「他们也在用」：8 个合作品牌单色 logo 横滑，悬停暂停并显示全名。\n【触发】idle；hover pause。\n【运动】无缝、匀速、约 25–35s 一圈。reduced-motion 下静态换行网格。\n【不要】假 logo 糊成色块；与评价 Marquee 区分场景；不要自动跳外链。",
+    "links": [
+      {
+        "title": "打开 React Bits Logo Loop 演示",
+        "href": "https://www.reactbits.dev/animations/logo-loop",
+        "site": "React Bits"
+      }
+    ],
+    "officialDemoUrl": "https://www.reactbits.dev/animations/logo-loop",
+    "originalUrl": null,
+    "volume": "gesture",
+    "volumeTitle": "手势、导航与微交互",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#rb-logo-loop"
+  },
+  {
+    "id": "rb-gradual-blur",
+    "title": "边缘渐进模糊 / Gradual Blur",
+    "category": "scroll",
+    "categoryLabel": "滚动叙事",
+    "subcategory": "页眉页脚边缘模糊",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "React Bits",
+    "date": "采集于 2026-12-05",
+    "trigger": "scroll / resize",
+    "stack": "React / CSS",
+    "description": "为页眉、页脚、字幕或走马灯提供边缘渐进模糊，并可在滚到尽头时收起。与 Progressive Blur 同类但更强调可配置边缘。",
+    "prompt": "【场景】杂志阅读器顶栏固定，正文上滚时顶缘有一层渐进模糊，避免文字硬切进顶栏。\n【触发】scroll / 布局变化。\n【运动】模糊高度随内容与滚动态变化。reduced-motion 用实色遮罩。\n【不要】与 Magic Progressive Blur 做成两个完全相同的组件文案；场景要落到阅读器而不是抽象 demo。",
+    "links": [
+      {
+        "title": "打开 React Bits Gradual Blur 演示",
+        "href": "https://www.reactbits.dev/animations/gradual-blur",
+        "site": "React Bits"
+      }
+    ],
+    "officialDemoUrl": "https://www.reactbits.dev/animations/gradual-blur",
+    "originalUrl": null,
+    "volume": "scroll",
+    "volumeTitle": "滚动叙事与页面转场",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/0997f84d-dc82-4e9c-8b53-87bd4e3f697a",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/0997f84d-dc82-4e9c-8b53-87bd4e3f697a#rb-gradual-blur"
+  },
+  {
+    "id": "rb-ghost-cursor",
+    "title": "烟雾拖尾光标 / Ghost Cursor",
+    "category": "cursor",
+    "categoryLabel": "指针与光标",
+    "subcategory": "烟雾状光标拖尾",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "React Bits",
+    "date": "采集于 2026-12-05",
+    "trigger": "pointer move",
+    "stack": "React / Canvas",
+    "description": "光标后飘起一缕发光烟雾并向上散开。比粒子火花更软，适合氛围向作品集（仅桌面）。",
+    "prompt": "【场景】插画作品集桌面浏览：自定义光标后有烟雾拖尾，移过作品缩略图时拖尾变亮。\n【触发】pointer move；仅 fine pointer；触控与键盘保留系统光标。\n【运动】烟雾上升并消散约 400–700ms。reduced-motion 关闭拖尾。\n【不要】默认给全站；不要挡住点击命中；弱设备关闭。",
+    "links": [
+      {
+        "title": "打开 React Bits Ghost Cursor 演示",
+        "href": "https://www.reactbits.dev/animations/ghost-cursor",
+        "site": "React Bits"
+      }
+    ],
+    "officialDemoUrl": "https://www.reactbits.dev/animations/ghost-cursor",
+    "originalUrl": null,
+    "volume": "particle",
+    "volumeTitle": "粒子、流体与光标",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/51a8953b-ee93-4e24-ad7d-13911f879ce9",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/51a8953b-ee93-4e24-ad7d-13911f879ce9#rb-ghost-cursor"
+  },
+  {
+    "id": "rb-profile-card",
+    "title": "全息倾斜名片 / Profile Card",
+    "category": "flip3d",
+    "categoryLabel": "翻转与 3D",
+    "subcategory": "全息箔名片倾斜",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "React Bits",
+    "date": "采集于 2026-12-05",
+    "trigger": "pointer move / hover",
+    "stack": "React / CSS 3D",
+    "description": "个人名片随指针倾斜，全息箔在网格纹理里发亮。适合团队页或创作者主页。",
+    "prompt": "【场景】工作室「认识我们」：成员名片含姓名、职位、一句简介；指针移动时卡面倾斜，箔面高光滑动。\n【触发】pointer move；触控用轻微静态箔面。\n【运动】倾斜限 ±8–12°；高光跟手。reduced-motion 下无倾斜。\n【不要】与普通 3D Card 文案雷同——必须出现全息箔/网格纹理机制；不要遮挡姓名。",
+    "links": [
+      {
+        "title": "打开 React Bits Profile Card 演示",
+        "href": "https://www.reactbits.dev/components/profile-card",
+        "site": "React Bits"
+      }
+    ],
+    "officialDemoUrl": "https://www.reactbits.dev/components/profile-card",
+    "originalUrl": null,
+    "volume": "space",
+    "volumeTitle": "三维与光影材质",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2#rb-profile-card"
+  },
+  {
+    "id": "aceternity-infinite-moving-cards",
+    "title": "无限移动证言卡 / Infinite Moving Cards",
+    "category": "layout",
+    "categoryLabel": "导航与布局变形",
+    "subcategory": "无限滚动证言卡带",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "Aceternity UI",
+    "date": "采集于 2026-12-05",
+    "trigger": "idle loop / hover pause",
+    "stack": "React / Tailwind / CSS",
+    "description": "证言或 logo 卡片无限横向移动，可反向、悬停暂停。与 Magic Marquee 同类场景，但卡片结构更偏 Aceternity 证言块。",
+    "prompt": "【场景】设计代理商首页证言带：客户名、职位、两句评价，卡片无限横移，悬停暂停阅读。\n【触发】idle；hover pause；提供「查看全部」静态列表链接。\n【运动】匀速无缝；方向可配。reduced-motion 静态栅格。\n【不要】与 Marquee 用同一套假评价；文案要可区分行业。",
+    "links": [
+      {
+        "title": "打开 Aceternity Infinite Moving Cards 演示",
+        "href": "https://ui.aceternity.com/components/infinite-moving-cards",
+        "site": "Aceternity UI"
+      }
+    ],
+    "officialDemoUrl": "https://ui.aceternity.com/components/infinite-moving-cards",
+    "originalUrl": null,
+    "volume": "gesture",
+    "volumeTitle": "手势、导航与微交互",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#aceternity-infinite-moving-cards"
+  },
+  {
+    "id": "aceternity-animated-testimonials",
+    "title": "动画证言轮换 / Animated Testimonials",
+    "category": "layout",
+    "categoryLabel": "导航与布局变形",
+    "subcategory": "证言图文轮换",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "Aceternity UI",
+    "date": "采集于 2026-12-05",
+    "trigger": "interval / click",
+    "stack": "React / Motion",
+    "description": "极简证言区：头像与引言同步轮换，可自动播放。强调版式节奏，不是跑马灯。",
+    "prompt": "【场景】咨询公司案例页：大引言 + 顾问照片与姓名职位；每 5s 或手动切换下一位。\n【触发】autoplay 可选；左右按钮与键盘。\n【运动】图与文共享淡入/位移 300–450ms。reduced-motion 瞬时换。\n【不要】做成跑马灯；引言要完整可读；保留暂停。",
+    "links": [
+      {
+        "title": "打开 Aceternity Animated Testimonials 演示",
+        "href": "https://ui.aceternity.com/components/animated-testimonials",
+        "site": "Aceternity UI"
+      }
+    ],
+    "officialDemoUrl": "https://ui.aceternity.com/components/animated-testimonials",
+    "originalUrl": null,
+    "volume": "gesture",
+    "volumeTitle": "手势、导航与微交互",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#aceternity-animated-testimonials"
+  },
+  {
+    "id": "aceternity-text-reveal-card",
+    "title": "刮开揭示文案卡 / Text Reveal Card",
+    "category": "material",
+    "categoryLabel": "光影与材质",
+    "subcategory": "指针刮开揭示文案",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "Aceternity UI",
+    "date": "采集于 2026-12-05",
+    "trigger": "pointer move",
+    "stack": "React / Tailwind",
+    "description": "指针划过卡片底部时揭示隐藏文案，像刮开涂层。适合彩蛋句或「真正的卖点」。",
+    "prompt": "【场景】咖啡订阅卡表面写「普通美式」，指针刮过底部揭示「其实是产地直送的浅烘焙」。\n【触发】pointer move；触控用点按切换揭示。\n【运动】揭示跟随指针轨迹或径向范围。reduced-motion 下按钮「显示完整说明」。\n【不要】关键价格只藏在刮层里；要有非指针替代。",
+    "links": [
+      {
+        "title": "打开 Aceternity Text Reveal Card 演示",
+        "href": "https://ui.aceternity.com/components/text-reveal-card",
+        "site": "Aceternity UI"
+      }
+    ],
+    "officialDemoUrl": "https://ui.aceternity.com/components/text-reveal-card",
+    "originalUrl": null,
+    "volume": "space",
+    "volumeTitle": "三维与光影材质",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2#aceternity-text-reveal-card"
+  },
+  {
+    "id": "aceternity-moving-border",
+    "title": "周缘走光边框 / Moving Border",
+    "category": "material",
+    "categoryLabel": "光影与材质",
+    "subcategory": "SVG 路径周缘走光",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "Aceternity UI",
+    "date": "采集于 2026-12-05",
+    "trigger": "idle loop",
+    "stack": "React / SVG / Tailwind",
+    "description": "亮点沿任意圆角的 SVG 路径绕边行走，适合按钮或特色卡。与 Shimmer Button 相近但更偏描边几何。",
+    "prompt": "【场景】AI 工具「生成」主按钮：亮点沿圆角矩形边框行走。\n【触发】idle；加载中可加快。\n【运动】沿 path 循环 2–3s。reduced-motion 静态描边。\n【不要】与 Shimmer Button 无差别复制——本条强调 SVG path 适配任意半径。",
+    "links": [
+      {
+        "title": "打开 Aceternity Moving Border 演示",
+        "href": "https://ui.aceternity.com/components/moving-border",
+        "site": "Aceternity UI"
+      }
+    ],
+    "officialDemoUrl": "https://ui.aceternity.com/components/moving-border",
+    "originalUrl": null,
+    "volume": "space",
+    "volumeTitle": "三维与光影材质",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2#aceternity-moving-border"
+  },
+  {
+    "id": "aceternity-card-spotlight",
+    "title": "卡片聚光灯 / Card Spotlight",
+    "category": "material",
+    "categoryLabel": "光影与材质",
+    "subcategory": "卡内径向聚光",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "Aceternity UI",
+    "date": "采集于 2026-12-05",
+    "trigger": "pointer move",
+    "stack": "React / Tailwind",
+    "description": "卡片内部径向聚光跟随指针，强调内容区块而不是边框。",
+    "prompt": "【场景】文档首页三张能力卡（检索 / 编排 / 发布），指针在卡内移动时内部聚光跟随。\n【触发】pointer move。\n【运动】聚光柔和、不刺眼。reduced-motion 静态微光。\n【不要】与 Magic Card 文案完全重复——本条聚焦「卡内内容照明」，Magic Card 可偏边框高亮。",
+    "links": [
+      {
+        "title": "打开 Aceternity Card Spotlight 演示",
+        "href": "https://ui.aceternity.com/components/card-spotlight",
+        "site": "Aceternity UI"
+      }
+    ],
+    "officialDemoUrl": "https://ui.aceternity.com/components/card-spotlight",
+    "originalUrl": null,
+    "volume": "space",
+    "volumeTitle": "三维与光影材质",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2#aceternity-card-spotlight"
+  },
+  {
+    "id": "aceternity-images-slider",
+    "title": "全屏图集滑页 / Images Slider",
+    "category": "gesture",
+    "categoryLabel": "手势与拖拽",
+    "subcategory": "键盘可导航全屏图集",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "Aceternity UI",
+    "date": "采集于 2026-12-05",
+    "trigger": "keyboard / click / drag",
+    "stack": "React / Motion",
+    "description": "全屏或大面积图集，可用键盘切换。适合建筑、旅行或时装 Lookbook。",
+    "prompt": "【场景】建筑事务所项目页：全幅工地与建成照片，左右键与按钮切换，底部短说明。\n【触发】ArrowLeft/Right、按钮、可选滑动。\n【运动】切页 350–500ms 淡入或推拉。reduced-motion 瞬时切。\n【不要】只有拖拽无键盘；说明文字对比要够。",
+    "links": [
+      {
+        "title": "打开 Aceternity Images Slider 演示",
+        "href": "https://ui.aceternity.com/components/images-slider",
+        "site": "Aceternity UI"
+      }
+    ],
+    "officialDemoUrl": "https://ui.aceternity.com/components/images-slider",
+    "originalUrl": null,
+    "volume": "gesture",
+    "volumeTitle": "手势、导航与微交互",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#aceternity-images-slider"
+  },
+  {
+    "id": "aceternity-layout-grid",
+    "title": "点击展开布局网格 / Layout Grid",
+    "category": "layout",
+    "categoryLabel": "导航与布局变形",
+    "subcategory": "网格项点击展开",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "Aceternity UI",
+    "date": "采集于 2026-12-05",
+    "trigger": "click / keyboard",
+    "stack": "React / Motion layout",
+    "description": "网格中的一项点击后做布局动画展开成详情，强调 shared layout。",
+    "prompt": "【场景】摄影精选 2×2 网格：点一张展开为含标题、机位、简述的大图详情，再点关闭收回。\n【触发】click / Enter；Esc 关闭。\n【运动】layoutId 共享元素 300–450ms。reduced-motion 淡入详情层。\n【不要】与 Expandable Card 无差别——本条是网格多格竞争展开。",
+    "links": [
+      {
+        "title": "打开 Aceternity Layout Grid 演示",
+        "href": "https://ui.aceternity.com/components/layout-grid",
+        "site": "Aceternity UI"
+      }
+    ],
+    "officialDemoUrl": "https://ui.aceternity.com/components/layout-grid",
+    "originalUrl": null,
+    "volume": "gesture",
+    "volumeTitle": "手势、导航与微交互",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#aceternity-layout-grid"
+  },
+  {
+    "id": "aceternity-animated-tooltip",
+    "title": "重叠头像动效提示 / Animated Tooltip",
+    "category": "micro",
+    "categoryLabel": "微交互反馈",
+    "subcategory": "头像叠放悬停提示",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "Aceternity UI",
+    "date": "采集于 2026-12-05",
+    "trigger": "hover / focus",
+    "stack": "React / Motion",
+    "description": "一排重叠头像，悬停时该头像浮起并显示姓名提示。适合协作者、点赞者列表。",
+    "prompt": "【场景】文档「本页贡献者」：5 个重叠头像，悬停/聚焦浮起并显示姓名与角色。\n【触发】hover / focus-visible。\n【运动】浮起 160–220ms，tooltip 跟随。reduced-motion 瞬时。\n【不要】只有悬停能看姓名——聚焦也要；触控用点按切换。",
+    "links": [
+      {
+        "title": "打开 Aceternity Animated Tooltip 演示",
+        "href": "https://ui.aceternity.com/components/animated-tooltip",
+        "site": "Aceternity UI"
+      }
+    ],
+    "officialDemoUrl": "https://ui.aceternity.com/components/animated-tooltip",
+    "originalUrl": null,
+    "volume": "gesture",
+    "volumeTitle": "手势、导航与微交互",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#aceternity-animated-tooltip"
+  },
+  {
+    "id": "aceternity-sticky-banner",
+    "title": "粘性顶栏公告 / Sticky Banner",
+    "category": "layout",
+    "categoryLabel": "导航与布局变形",
+    "subcategory": "滚动显隐粘性公告",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "Aceternity UI",
+    "date": "采集于 2026-12-05",
+    "trigger": "scroll",
+    "stack": "React / Motion",
+    "description": "顶栏公告粘在顶部，向下滚动时收起，向上回看时再现。适合促销条或系统通知。",
+    "prompt": "【场景】电商店顶「满 199 包邮至 12 月 8 日」条：下滚隐藏，上滚出现；可关闭并记住。\n【触发】scroll direction；关闭按钮。\n【运动】显隐 200–280ms。reduced-motion 瞬时。\n【不要】与主导航抢点击；关闭后勿每页强弹。",
+    "links": [
+      {
+        "title": "打开 Aceternity Sticky Banner 演示",
+        "href": "https://ui.aceternity.com/components/sticky-banner",
+        "site": "Aceternity UI"
+      }
+    ],
+    "officialDemoUrl": "https://ui.aceternity.com/components/sticky-banner",
+    "originalUrl": null,
+    "volume": "gesture",
+    "volumeTitle": "手势、导航与微交互",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#aceternity-sticky-banner"
+  },
+  {
+    "id": "aceternity-glare-card",
+    "title": "眩光倾斜卡 / Glare Card",
+    "category": "material",
+    "categoryLabel": "光影与材质",
+    "subcategory": "倾斜眩光卡",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "Aceternity UI",
+    "date": "采集于 2026-12-05",
+    "trigger": "pointer move",
+    "stack": "React / CSS",
+    "description": "卡片随指针倾斜并扫过一道眩光，偏收藏卡/会员卡质感。",
+    "prompt": "【场景】会员体系「年度会员卡」：姓名、等级、有效期；指针移动时轻微倾斜并扫眩光。\n【触发】pointer move；触控静态眩光纹理。\n【运动】倾斜限幅；眩光跟手。reduced-motion 无倾斜。\n【不要】与 Profile Card 全息箔混为一谈——本条是透明眩光层。",
+    "links": [
+      {
+        "title": "打开 Aceternity Glare Card 演示",
+        "href": "https://ui.aceternity.com/components/glare-card",
+        "site": "Aceternity UI"
+      }
+    ],
+    "officialDemoUrl": "https://ui.aceternity.com/components/glare-card",
+    "originalUrl": null,
+    "volume": "space",
+    "volumeTitle": "三维与光影材质",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2#aceternity-glare-card"
+  },
+  {
+    "id": "aceternity-container-text-flip",
+    "title": "容器内翻词 / Container Text Flip",
+    "category": "type",
+    "categoryLabel": "文字动效",
+    "subcategory": "容器内词组翻面",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "Aceternity UI",
+    "date": "采集于 2026-12-05",
+    "trigger": "interval / in-view",
+    "stack": "React / Motion",
+    "description": "在固定容器高度内翻转替换词组，适合英雄标题中的可变利益点。",
+    "prompt": "【场景】招聘站英雄句：「我们正在找」后的词在「产品设计师 / 前端工程师 / 研究员」间翻转。\n【触发】in-view 后 interval；可暂停。\n【运动】翻面或垂直擦除 400–600ms。reduced-motion 静态首词+列表。\n【不要】长句整段翻；容器高度要稳住，避免布局跳动。",
+    "links": [
+      {
+        "title": "打开 Aceternity Container Text Flip 演示",
+        "href": "https://ui.aceternity.com/components/container-text-flip",
+        "site": "Aceternity UI"
+      }
+    ],
+    "officialDemoUrl": "https://ui.aceternity.com/components/container-text-flip",
+    "originalUrl": null,
+    "volume": "type",
+    "volumeTitle": "文字动效与进入离场",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/284a2469-eac6-4b3a-aab2-a19e4546c8a8",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/284a2469-eac6-4b3a-aab2-a19e4546c8a8#aceternity-container-text-flip"
+  },
+  {
+    "id": "animate-avatar-group",
+    "title": "头像组浮起提示 / Avatar Group",
+    "category": "micro",
+    "categoryLabel": "微交互反馈",
+    "subcategory": "头像组浮起与滑移提示",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "Animate UI",
+    "date": "采集于 2026-12-05",
+    "trigger": "hover / focus",
+    "stack": "React / Motion",
+    "description": "重叠头像悬停时浮起，提示条在头像间滑动。比静态 tooltip 更连贯。",
+    "prompt": "【场景】项目看板卡片底部「参与者」：重叠头像，悬停浮起，姓名提示从一人滑到另一人。\n【触发】hover / focus。\n【运动】浮起与提示滑移 180–260ms。reduced-motion 瞬时。\n【不要】与 Animated Tooltip 无差别——本条强调提示条在组内滑移。",
+    "links": [
+      {
+        "title": "打开 Animate UI Avatar Group 演示",
+        "href": "https://animate-ui.com/docs/primitives/animate-ui/avatar-group",
+        "site": "Animate UI"
+      }
+    ],
+    "officialDemoUrl": "https://animate-ui.com/docs/primitives/animate-ui/avatar-group",
+    "originalUrl": null,
+    "volume": "gesture",
+    "volumeTitle": "手势、导航与微交互",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#animate-avatar-group"
+  },
+  {
+    "id": "animate-copy-button",
+    "title": "复制成功勾选 / Copy Button",
+    "category": "micro",
+    "categoryLabel": "微交互反馈",
+    "subcategory": "复制后图标勾选",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "Animate UI",
+    "date": "采集于 2026-12-05",
+    "trigger": "click / keyboard",
+    "stack": "React / Motion",
+    "description": "一键复制后图标变为勾选，再复原。文档站与代码块的标准微反馈。",
+    "prompt": "【场景】API 文档代码块右上角「复制」：点击后图标变勾，1.5s 后复原，并有 aria-live「已复制」。\n【触发】click / Enter。\n【运动】图标交叉淡入 150–200ms。reduced-motion 只改文案。\n【不要】无障碍反馈；不要每次复制都放烟花。",
+    "links": [
+      {
+        "title": "打开 Animate UI Copy Button 演示",
+        "href": "https://animate-ui.com/docs/primitives/animate-ui/copy-button",
+        "site": "Animate UI"
+      }
+    ],
+    "officialDemoUrl": "https://animate-ui.com/docs/primitives/animate-ui/copy-button",
+    "originalUrl": null,
+    "volume": "gesture",
+    "volumeTitle": "手势、导航与微交互",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#animate-copy-button"
+  },
+  {
+    "id": "animate-magnetic",
+    "title": "磁吸包裹 / Magnetic",
+    "category": "micro",
+    "categoryLabel": "微交互反馈",
+    "subcategory": "近距磁吸位移包裹",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "Animate UI",
+    "date": "采集于 2026-12-05",
+    "trigger": "pointer proximity",
+    "stack": "React / Motion",
+    "description": "任意元素在指针靠近时被轻轻吸过去。可作为原语包在按钮或图标外。",
+    "prompt": "【场景】作品集导航四个图标按钮：指针靠近时图标被轻轻吸向指针，幅度很小。\n【触发】pointer proximity；触控关闭。\n【运动】最大位移 6–10px，松手回弹。reduced-motion 关闭。\n【不要】与 rb-magnet 场景雷同到同一「钮」字展板——本条要落到导航图标行。",
+    "links": [
+      {
+        "title": "打开 Animate UI Magnetic 演示",
+        "href": "https://animate-ui.com/docs/primitives/animate-ui/magnetic",
+        "site": "Animate UI"
+      }
+    ],
+    "officialDemoUrl": "https://animate-ui.com/docs/primitives/animate-ui/magnetic",
+    "originalUrl": null,
+    "volume": "gesture",
+    "volumeTitle": "手势、导航与微交互",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#animate-magnetic"
+  },
+  {
+    "id": "kokonut-file-upload",
+    "title": "多文件上传进度 / File Upload",
+    "category": "loading",
+    "categoryLabel": "加载与骨架",
+    "subcategory": "逐文件进度与重试",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "KokonutUI",
+    "date": "采集于 2026-12-05",
+    "trigger": "file select / progress",
+    "stack": "React / Motion",
+    "description": "多文件上传列表，带逐文件进度、重试与取消。把加载态做成可信的产品流程，而不是转圈。",
+    "prompt": "【场景】设计稿交付：「上传品牌物料」支持多文件；每个文件有进度条、失败重试与取消。\n【触发】选择文件后模拟进度；可取消/重试。\n【运动】进度条平滑；完成勾选；失败抖动一次。reduced-motion 减抖动。\n【不要】只有一个 indeterminate 转圈；文件名要用真实物料名。",
+    "links": [
+      {
+        "title": "打开 KokonutUI File Upload 演示",
+        "href": "https://kokonutui.com/docs/components/file-upload",
+        "site": "KokonutUI"
+      }
+    ],
+    "officialDemoUrl": "https://kokonutui.com/docs/components/file-upload",
+    "originalUrl": null,
+    "volume": "loading",
+    "volumeTitle": "加载与数据可视化",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/673e7354-127e-4d15-a31c-4b219a01ee8a",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/673e7354-127e-4d15-a31c-4b219a01ee8a#kokonut-file-upload"
+  },
+  {
+    "id": "kokonut-smooth-tab",
+    "title": "弹簧滑动标签 / Swipe Tabs",
+    "category": "layout",
+    "categoryLabel": "导航与布局变形",
+    "subcategory": "可滑动弹簧标签页",
+    "source": "ai",
+    "sourceLabel": "AI Coding",
+    "author": "KokonutUI",
+    "date": "采集于 2026-12-05",
+    "trigger": "click / drag / keyboard",
+    "stack": "React / Motion",
+    "description": "标签指示器跟手拖拽并用弹簧归位，面板可滑动切换。比普通滑块 Tabs 更有物理感。",
+    "prompt": "【场景】食谱 App「步骤 / 食材 / 营养」三标签：指示器可拖，面板跟手，松手弹簧吸附。\n【触发】click、拖拽、左右键。\n【运动】弹簧指示器；面板与指示同步。reduced-motion 瞬时切。\n【不要】与普通 Tabs 无差别——必须有拖拽跟手与弹簧；面板内容要是真实食谱文案。",
+    "links": [
+      {
+        "title": "打开 KokonutUI Swipe Tabs 演示",
+        "href": "https://kokonutui.com/docs/components/smooth-tab",
+        "site": "KokonutUI"
+      }
+    ],
+    "officialDemoUrl": "https://kokonutui.com/docs/components/smooth-tab",
+    "originalUrl": null,
+    "volume": "gesture",
+    "volumeTitle": "手势、导航与微交互",
+    "volumeUrl": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f",
+    "canvasAnchor": "https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#kokonut-smooth-tab"
+  }
+]

@@ -1,6 +1,6 @@
 # 加载与骨架
 
-本类共 17 条，来自分册「[加载与数据可视化](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/673e7354-127e-4d15-a31c-4b219a01ee8a)」。在 `data/cases.json` 中对应 `category` 为 `loading`。复制下方提示词即可用于 AI Coding。
+本类共 18 条，来自分册「[加载与数据可视化](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/673e7354-127e-4d15-a31c-4b219a01ee8a)」。在 `data/cases.json` 中对应 `category` 为 `loading`。复制下方提示词即可用于 AI Coding。
 
 - [状态符变形 / Status Mark](#rb-status-mark)
 - [分步精修画框 / Refine Frame](#rb-refine-frame)
@@ -22,6 +22,7 @@
 - [AI 状态加载 / AI State Loading](#kokonut-ai-loading)
 - [思考波文字 / AI Text Loading](#kokonut-ai-text-loading)
 
+- [多文件上传进度 / File Upload](#kokonut-file-upload)
 ## 分阶段加载 / Multi Step Loader
 
 <a id="multi-step-loader"></a>
@@ -497,3 +498,32 @@ AI 思考态用一行文字表现：柔和的波从字母间走过，词会逐�
 【运动】折叠 300–450ms，高度收回；计时停止。步骤不要无限往下蹦。
 【不要】把内部链思想法原样铺满；完成后仍不停计时；没有折叠入口。reduced-motion 时取消折叠动画，瞬时收成一行。
 ```
+
+## 多文件上传进度 / File Upload
+
+<a id="kokonut-file-upload"></a>
+
+- 来源：AI Coding
+- 作者：KokonutUI
+- 日期：采集于 2026-12-05
+- 子类：逐文件进度与重试
+- 触发：file select / progress
+- 技术栈：React / Motion
+- 官方演示：https://kokonutui.com/docs/components/file-upload
+- 分册锚点：[kokonut-file-upload](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/673e7354-127e-4d15-a31c-4b219a01ee8a#kokonut-file-upload)
+
+多文件上传列表，带逐文件进度、重试与取消。把加载态做成可信的产品流程，而不是转圈。
+
+链接：
+
+- [打开 KokonutUI File Upload 演示](https://kokonutui.com/docs/components/file-upload)（KokonutUI）
+
+### 提示词
+
+```
+【场景】设计稿交付：「上传品牌物料」支持多文件；每个文件有进度条、失败重试与取消。
+【触发】选择文件后模拟进度；可取消/重试。
+【运动】进度条平滑；完成勾选；失败抖动一次。reduced-motion 减抖动。
+【不要】只有一个 indeterminate 转圈；文件名要用真实物料名。
+```
+

@@ -1,6 +1,6 @@
 # 手势与拖拽
 
-本类共 25 条，来自分册「[手势、导航与微交互](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f)」。在 `data/cases.json` 中对应 `category` 为 `gesture`。复制下方提示词即可用于 AI Coding。
+本类共 26 条，来自分册「[手势、导航与微交互](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f)」。在 `data/cases.json` 中对应 `category` 为 `gesture`。复制下方提示词即可用于 AI Coding。
 
 - [球面无限菜单 / Infinite Menu](#rb-infinite-menu)
 - [弧形选项轮 / Option Wheel](#rb-option-wheel)
@@ -30,6 +30,7 @@
 - [加入购物车导引 / Shopping Cart Animation](#shopping-cart-animation)
 - [拉绳开关 / Pull Cord](#kokonut-pull-cord)
 
+- [全屏图集滑页 / Images Slider](#aceternity-images-slider)
 ## 弧形画廊 / Circular Gallery
 
 <a id="circular-gallery"></a>
@@ -735,3 +736,32 @@ iOS 风格的滚轮选择器，可拖、可滑、可吸到刻度。适合时间�
 【运动】拖拽跟手，弹簧可见；回弹 400–700ms 并衰减振荡，不要永久晃动。
 【不要】看不出可拖；回弹把页面其它部分带跑；没有非拖拽的打开方式。reduced-motion 时隐藏弹簧，改为点击翻面。
 ```
+
+## 全屏图集滑页 / Images Slider
+
+<a id="aceternity-images-slider"></a>
+
+- 来源：AI Coding
+- 作者：Aceternity UI
+- 日期：采集于 2026-12-05
+- 子类：键盘可导航全屏图集
+- 触发：keyboard / click / drag
+- 技术栈：React / Motion
+- 官方演示：https://ui.aceternity.com/components/images-slider
+- 分册锚点：[aceternity-images-slider](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#aceternity-images-slider)
+
+全屏或大面积图集，可用键盘切换。适合建筑、旅行或时装 Lookbook。
+
+链接：
+
+- [打开 Aceternity Images Slider 演示](https://ui.aceternity.com/components/images-slider)（Aceternity UI）
+
+### 提示词
+
+```
+【场景】建筑事务所项目页：全幅工地与建成照片，左右键与按钮切换，底部短说明。
+【触发】ArrowLeft/Right、按钮、可选滑动。
+【运动】切页 350–500ms 淡入或推拉。reduced-motion 瞬时切。
+【不要】只有拖拽无键盘；说明文字对比要够。
+```
+

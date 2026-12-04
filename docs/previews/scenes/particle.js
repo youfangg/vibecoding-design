@@ -630,31 +630,93 @@
   });
 
   add("magic-cool-mode", "点击粒子", "burst", "click-burst", function (ui) {
-    var view = board(ui, 220, 120);
+    var note = H.el("p", null, "夜航海报。点「放冷焰」，粒子带重力散开，寿命走完自己灭掉。");
+    note.style.cssText = "margin:8px 12px 0;color:#7a6a58;font-size:12px";
+    var btn = H.el("button", null, "放冷焰");
+    btn.type = "button";
+    btn.style.cssText = "margin:8px 12px;min-height:36px;border:0;border-radius:999px;background:#e7c48a;padding:0 12px";
+    ui.body.append(note, btn);
+    var view = board(ui, 240, 120);
     var ctx = view.ctx;
-    var bits = [];
+    var parts = [];
+    var raf = 0;
+    var mode = "clear";
     function draw() {
-      ctx.fillStyle = "#fffaf4";
-      ctx.fillRect(0, 0, 220, 120);
-      ctx.fillStyle = "#9f2d20";
-      bits.forEach(function (b) { ctx.fillRect(b.x, b.y, 3, 3); });
+      ctx.fillStyle = "#1b1714";
+      ctx.fillRect(0, 0, 240, 120);
+      ctx.fillStyle = "#f6f1e8";
+      ctx.font = "16px serif";
+      ctx.fillText("夜航 · 周四 19:30", 14, 28);
+      ctx.font = "12px sans-serif";
+      ctx.fillStyle = "#c4b5a4";
+      ctx.fillText("候鸟旅馆灯塔下见", 14, 48);
+      parts.forEach(function (p) {
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
     }
+    function burst(x, y) {
+      parts = [];
+      for (var i = 0; i < 24; i++) {
+        var angle = (Math.PI * 2 * i) / 24;
+        var speed = 50 + (i % 6) * 16;
+        parts.push({
+          x: x, y: y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 36,
+          life: 1,
+          r: 1.6 + (i % 3),
+          color: i % 2 ? "#e7c48a" : "#f6f1e8"
+        });
+      }
+      mode = "burst";
+      if (raf) cancelAnimationFrame(raf);
+      if (H.reduced()) {
+        parts.forEach(function (p) {
+          p.x += p.vx * 0.2;
+          p.y += p.vy * 0.2;
+          p.life = 0.75;
+        });
+        draw();
+        return;
+      }
+      var last = 0;
+      function frame(now) {
+        var dt = Math.min(0.034, last ? (now - last) / 1000 : 0.016);
+        last = now;
+        parts.forEach(function (p) {
+          p.vy += 140 * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.life -= dt * 0.85;
+        });
+        parts = parts.filter(function (p) { return p.life > 0; });
+        draw();
+        if (parts.length) raf = requestAnimationFrame(frame);
+        else raf = 0;
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    btn.addEventListener("click", function () { burst(120, 78); });
     view.canvas.addEventListener("pointerdown", function (event) {
       var r = view.canvas.getBoundingClientRect();
-      var x = (event.clientX - r.left) / r.width * 220;
-      var y = (event.clientY - r.top) / r.height * 120;
-      bits = [];
-      for (var i = 0; i < 12; i++) bits.push({ x: x + Math.cos(i) * 16, y: y + Math.sin(i) * 12 + i });
-      draw();
+      burst((event.clientX - r.left) / r.width * 240, (event.clientY - r.top) / r.height * 120);
     });
+    draw();
     return {
-      play: function () {
-        bits = [];
-        for (var i = 0; i < 12; i++) bits.push({ x: 110 + Math.cos(i) * 18, y: 60 + Math.sin(i) * 14 });
+      play: function () { burst(120, 78); },
+      reset: function () {
+        mode = "clear";
+        parts = [];
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
         draw();
       },
-      reset: function () { bits = []; draw(); },
-      read: function () { return bits.length ? "burst" : "clear"; }
+      read: function () { return mode; }
     };
   });
 

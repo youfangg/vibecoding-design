@@ -1,6 +1,6 @@
 # 微交互反馈
 
-本类共 26 条，来自分册「[手势、导航与微交互](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f)」。在 `data/cases.json` 中对应 `category` 为 `micro`。复制下方提示词即可用于 AI Coding。
+本类共 32 条，来自分册「[手势、导航与微交互](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f)」。在 `data/cases.json` 中对应 `category` 为 `micro`。复制下方提示词即可用于 AI Coding。
 
 - [弧形输入条 / Curved Input](#rb-curved-input)
 - [弹弓发送 / Sling Button](#rb-sling-button)
@@ -31,6 +31,12 @@
 - [语音波形输入 / AI Voice](#kokonut-ai-voice)
 - [弹性线 / Elastic Line](#fancy-elastic-line)
 
+- [周缘扫光按钮 / Shimmer Button](#magic-shimmer-button)
+- [交互悬停按钮 / Interactive Hover Button](#magic-interactive-hover-button)
+- [重叠头像动效提示 / Animated Tooltip](#aceternity-animated-tooltip)
+- [头像组浮起提示 / Avatar Group](#animate-avatar-group)
+- [复制成功勾选 / Copy Button](#animate-copy-button)
+- [磁吸包裹 / Magnetic](#animate-magnetic)
 ## 光标拖尾图集 / Image Motion Trail
 
 <a id="motion-trail"></a>
@@ -762,3 +768,172 @@
 【运动】沿水平或垂直轴 300–450ms 翻转，背面不可在翻到一半时被点到。
 【不要】背面信息只存在于动画里、读屏读不到；翻转时布局高度跳动。
 ```
+
+## 周缘扫光按钮 / Shimmer Button
+
+<a id="magic-shimmer-button"></a>
+
+- 来源：AI Coding
+- 作者：Magic UI
+- 日期：采集于 2026-12-05
+- 子类：周缘扫光 CTA
+- 触发：idle loop / hover
+- 技术栈：React / Tailwind / CSS animation
+- 官方演示：https://magicui.design/docs/components/shimmer-button
+- 分册锚点：[magic-shimmer-button](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#magic-shimmer-button)
+
+主按钮周缘有一道扫光沿边界旅行。比整钮闪烁更克制，适合英雄区唯一 CTA。
+
+链接：
+
+- [打开 Magic UI Shimmer Button 演示](https://magicui.design/docs/components/shimmer-button)（Magic UI）
+
+### 提示词
+
+```
+【场景】课程站英雄区主按钮「预约试听」，深色底，周缘一道浅色扫光沿圆角矩形边界循环。
+【触发】idle 循环；悬停略加快或提高对比。
+【运动】扫光沿 perimeter 约 2–3s 一圈；按下有 80–120ms 压下。reduced-motion 下静止描边。
+【不要】多个按钮同时扫光；不要用整钮闪烁代替周缘光；不要遮挡按钮文字对比度。
+```
+
+## 交互悬停按钮 / Interactive Hover Button
+
+<a id="magic-interactive-hover-button"></a>
+
+- 来源：AI Coding
+- 作者：Magic UI
+- 日期：采集于 2026-12-05
+- 子类：悬停换层按钮
+- 触发：hover / focus
+- 技术栈：React / Tailwind
+- 官方演示：https://magicui.design/docs/components/interactive-hover-button
+- 分册锚点：[magic-interactive-hover-button](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#magic-interactive-hover-button)
+
+按钮悬停时文字与图标层交换或滑入，形成明确的「可点」反馈，比单纯变色更有层次。
+
+链接：
+
+- [打开 Magic UI Interactive Hover Button 演示](https://magicui.design/docs/components/interactive-hover-button)（Magic UI）
+
+### 提示词
+
+```
+【场景】电商详情「加入购物车」：默认显示价格短句，悬停滑入「加入购物袋」与小图标。
+【触发】hover / focus-visible；触控用按下态。
+【运动】层切换 180–240ms；不要弹跳过度。reduced-motion 下瞬时换文案。
+【不要】悬停才出现唯一关键信息；默认态就要可读；不要与周缘扫光按钮叠满特效。
+```
+
+## 重叠头像动效提示 / Animated Tooltip
+
+<a id="aceternity-animated-tooltip"></a>
+
+- 来源：AI Coding
+- 作者：Aceternity UI
+- 日期：采集于 2026-12-05
+- 子类：头像叠放悬停提示
+- 触发：hover / focus
+- 技术栈：React / Motion
+- 官方演示：https://ui.aceternity.com/components/animated-tooltip
+- 分册锚点：[aceternity-animated-tooltip](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#aceternity-animated-tooltip)
+
+一排重叠头像，悬停时该头像浮起并显示姓名提示。适合协作者、点赞者列表。
+
+链接：
+
+- [打开 Aceternity Animated Tooltip 演示](https://ui.aceternity.com/components/animated-tooltip)（Aceternity UI）
+
+### 提示词
+
+```
+【场景】文档「本页贡献者」：5 个重叠头像，悬停/聚焦浮起并显示姓名与角色。
+【触发】hover / focus-visible。
+【运动】浮起 160–220ms，tooltip 跟随。reduced-motion 瞬时。
+【不要】只有悬停能看姓名——聚焦也要；触控用点按切换。
+```
+
+## 头像组浮起提示 / Avatar Group
+
+<a id="animate-avatar-group"></a>
+
+- 来源：AI Coding
+- 作者：Animate UI
+- 日期：采集于 2026-12-05
+- 子类：头像组浮起与滑移提示
+- 触发：hover / focus
+- 技术栈：React / Motion
+- 官方演示：https://animate-ui.com/docs/primitives/animate-ui/avatar-group
+- 分册锚点：[animate-avatar-group](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#animate-avatar-group)
+
+重叠头像悬停时浮起，提示条在头像间滑动。比静态 tooltip 更连贯。
+
+链接：
+
+- [打开 Animate UI Avatar Group 演示](https://animate-ui.com/docs/primitives/animate-ui/avatar-group)（Animate UI）
+
+### 提示词
+
+```
+【场景】项目看板卡片底部「参与者」：重叠头像，悬停浮起，姓名提示从一人滑到另一人。
+【触发】hover / focus。
+【运动】浮起与提示滑移 180–260ms。reduced-motion 瞬时。
+【不要】与 Animated Tooltip 无差别——本条强调提示条在组内滑移。
+```
+
+## 复制成功勾选 / Copy Button
+
+<a id="animate-copy-button"></a>
+
+- 来源：AI Coding
+- 作者：Animate UI
+- 日期：采集于 2026-12-05
+- 子类：复制后图标勾选
+- 触发：click / keyboard
+- 技术栈：React / Motion
+- 官方演示：https://animate-ui.com/docs/primitives/animate-ui/copy-button
+- 分册锚点：[animate-copy-button](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#animate-copy-button)
+
+一键复制后图标变为勾选，再复原。文档站与代码块的标准微反馈。
+
+链接：
+
+- [打开 Animate UI Copy Button 演示](https://animate-ui.com/docs/primitives/animate-ui/copy-button)（Animate UI）
+
+### 提示词
+
+```
+【场景】API 文档代码块右上角「复制」：点击后图标变勾，1.5s 后复原，并有 aria-live「已复制」。
+【触发】click / Enter。
+【运动】图标交叉淡入 150–200ms。reduced-motion 只改文案。
+【不要】无障碍反馈；不要每次复制都放烟花。
+```
+
+## 磁吸包裹 / Magnetic
+
+<a id="animate-magnetic"></a>
+
+- 来源：AI Coding
+- 作者：Animate UI
+- 日期：采集于 2026-12-05
+- 子类：近距磁吸位移包裹
+- 触发：pointer proximity
+- 技术栈：React / Motion
+- 官方演示：https://animate-ui.com/docs/primitives/animate-ui/magnetic
+- 分册锚点：[animate-magnetic](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/babcb897-a18b-4b1a-82ec-8b5a06c1f21f#animate-magnetic)
+
+任意元素在指针靠近时被轻轻吸过去。可作为原语包在按钮或图标外。
+
+链接：
+
+- [打开 Animate UI Magnetic 演示](https://animate-ui.com/docs/primitives/animate-ui/magnetic)（Animate UI）
+
+### 提示词
+
+```
+【场景】作品集导航四个图标按钮：指针靠近时图标被轻轻吸向指针，幅度很小。
+【触发】pointer proximity；触控关闭。
+【运动】最大位移 6–10px，松手回弹。reduced-motion 关闭。
+【不要】与 rb-magnet 场景雷同到同一「钮」字展板——本条要落到导航图标行。
+```
+

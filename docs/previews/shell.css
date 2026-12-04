@@ -11,6 +11,10 @@ body { margin: 0; background: #f6f1e8; color: #241c16; font-family: "Noto Sans S
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid #9f2d20; outline-offset: 2px; }
+/* micro / layout / gesture scenes set data-motion from PreviewKit.reduced(). */
+.host-page[data-motion="full"] .host-body * {
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1), opacity .35s ease, width .4s cubic-bezier(.22, 1, .36, 1), height .4s cubic-bezier(.22, 1, .36, 1), background-color .35s ease, left .4s cubic-bezier(.22, 1, .36, 1), padding .35s ease, border-radius .35s ease, letter-spacing .35s ease, filter .35s ease, color .35s ease;
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

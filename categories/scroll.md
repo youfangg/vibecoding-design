@@ -1,6 +1,6 @@
 # 滚动叙事
 
-本类共 23 条，来自分册「[滚动叙事与页面转场](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/0997f84d-dc82-4e9c-8b53-87bd4e3f697a)」。在 `data/cases.json` 中对应 `category` 为 `scroll`。复制下方提示词即可用于 AI Coding。
+本类共 25 条，来自分册「[滚动叙事与页面转场](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/0997f84d-dc82-4e9c-8b53-87bd4e3f697a)」。在 `data/cases.json` 中对应 `category` 为 `scroll`。复制下方提示词即可用于 AI Coding。
 
 - [漂流行进墙 / Drift Wall](#rb-drift-wall)
 ## 目录
@@ -28,6 +28,8 @@
 - [横向滚动画廊 / Horizontal Scrolling Gallery](#gsap-horizontal-gallery)
 - [滚动擦洗便当格 / Scrubbed Bento Gallery](#gsap-scrubbed-bento)
 
+- [滚动渐隐模糊 / Progressive Blur](#magic-progressive-blur)
+- [边缘渐进模糊 / Gradual Blur](#rb-gradual-blur)
 ## 路径描边进度 / Tracing Beam
 
 <a id="tracing-beam"></a>
@@ -687,3 +689,60 @@ Codrops 演示把滚动编成电影感三维章节：镜头、光照与场景元
 【运动】墙面匀速或随滚动量轻微加速，透视稳定；抬起 250–400ms，带短阴影。行进不要突然转向。
 【不要】图块密度高到卡顿；没有图片说明；让人无法停下看一张。
 ```
+
+## 滚动渐隐模糊 / Progressive Blur
+
+<a id="magic-progressive-blur"></a>
+
+- 来源：AI Coding
+- 作者：Magic UI
+- 日期：采集于 2026-12-05
+- 子类：边缘渐隐模糊
+- 触发：scroll
+- 技术栈：React / Tailwind / CSS mask
+- 官方演示：https://magicui.design/docs/components/progressive-blur
+- 分册锚点：[magic-progressive-blur](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/0997f84d-dc82-4e9c-8b53-87bd4e3f697a#magic-progressive-blur)
+
+可滚动列表或长文在顶端/底端叠一层渐进模糊，提示还有内容，比硬切阴影更柔。
+
+链接：
+
+- [打开 Magic UI Progressive Blur 演示](https://magicui.design/docs/components/progressive-blur)（Magic UI）
+
+### 提示词
+
+```
+【场景】移动端歌单抽屉：长列表上下边缘有渐进模糊，滑到底模糊消失。
+【触发】scroll；内容不足一屏时不显示模糊。
+【运动】模糊带高度约 48–72px，随滚动位置显隐。reduced-motion 可用实色渐变代替模糊。
+【不要】模糊盖住当前焦点行；不要整页高斯糊；弱设备回退到渐变遮罩。
+```
+
+## 边缘渐进模糊 / Gradual Blur
+
+<a id="rb-gradual-blur"></a>
+
+- 来源：AI Coding
+- 作者：React Bits
+- 日期：采集于 2026-12-05
+- 子类：页眉页脚边缘模糊
+- 触发：scroll / resize
+- 技术栈：React / CSS
+- 官方演示：https://www.reactbits.dev/animations/gradual-blur
+- 分册锚点：[rb-gradual-blur](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/0997f84d-dc82-4e9c-8b53-87bd4e3f697a#rb-gradual-blur)
+
+为页眉、页脚、字幕或走马灯提供边缘渐进模糊，并可在滚到尽头时收起。与 Progressive Blur 同类但更强调可配置边缘。
+
+链接：
+
+- [打开 React Bits Gradual Blur 演示](https://www.reactbits.dev/animations/gradual-blur)（React Bits）
+
+### 提示词
+
+```
+【场景】杂志阅读器顶栏固定，正文上滚时顶缘有一层渐进模糊，避免文字硬切进顶栏。
+【触发】scroll / 布局变化。
+【运动】模糊高度随内容与滚动态变化。reduced-motion 用实色遮罩。
+【不要】与 Magic Progressive Blur 做成两个完全相同的组件文案；场景要落到阅读器而不是抽象 demo。
+```
+
