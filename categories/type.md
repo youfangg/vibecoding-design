@@ -1,6 +1,6 @@
 # 文字动效
 
-本类共 65 条，来自分册「[文字动效与进入离场](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/284a2469-eac6-4b3a-aab2-a19e4546c8a8)」。在 `data/cases.json` 中对应 `category` 为 `type`。复制下方提示词即可用于 AI Coding。
+本类共 66 条，来自分册「[文字动效与进入离场](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/284a2469-eac6-4b3a-aab2-a19e4546c8a8)」。在 `data/cases.json` 中对应 `category` 为 `type`。复制下方提示词即可用于 AI Coding。
 
 - [曲线循环字 / Curved Loop](#rb-curved-loop)
 - [环形绕字 / Circular Text](#rb-circular-text)
@@ -70,6 +70,7 @@
 - [描边填字 / Stroke Text](#rb-stroke-text)
 - [回声拖尾字 / Echo Text](#rb-echo-text)
 
+- [容器内翻词 / Container Text Flip](#aceternity-container-text-flip)
 ## 口语节奏逐词 / Scroll-Driven Kinetic Type
 
 <a id="do-not-scroll"></a>
@@ -1908,3 +1909,32 @@ HTML 标题套用 SVG 滤镜，滚动时出现波纹、碎裂或扭曲，每段�
 【运动】描边沿路径 400–700ms 走完可见段，光晕柔和；不要整句同时闪白。移动速度快时描边跟上，不要拖出残影带。
 【不要】在小字号段落上使用；做成廉价霓虹闪烁；没有读屏原文。
 ```
+
+## 容器内翻词 / Container Text Flip
+
+<a id="aceternity-container-text-flip"></a>
+
+- 来源：AI Coding
+- 作者：Aceternity UI
+- 日期：采集于 2026-12-05
+- 子类：容器内词组翻面
+- 触发：interval / in-view
+- 技术栈：React / Motion
+- 官方演示：https://ui.aceternity.com/components/container-text-flip
+- 分册锚点：[aceternity-container-text-flip](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/284a2469-eac6-4b3a-aab2-a19e4546c8a8#aceternity-container-text-flip)
+
+在固定容器高度内翻转替换词组，适合英雄标题中的可变利益点。
+
+链接：
+
+- [打开 Aceternity Container Text Flip 演示](https://ui.aceternity.com/components/container-text-flip)（Aceternity UI）
+
+### 提示词
+
+```
+【场景】招聘站英雄句：「我们正在找」后的词在「产品设计师 / 前端工程师 / 研究员」间翻转。
+【触发】in-view 后 interval；可暂停。
+【运动】翻面或垂直擦除 400–600ms。reduced-motion 静态首词+列表。
+【不要】长句整段翻；容器高度要稳住，避免布局跳动。
+```
+

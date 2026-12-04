@@ -23,6 +23,7 @@
   <div class="app">
     <div class="toolbar">
       <h1>裁页 · 封面稿</h1>
+      <button type="button" id="replay">重放</button>
       <label>点击效果
         <select id="variant" aria-label="点击效果">
           <option value="ring">环</option>
@@ -60,8 +61,25 @@
       setTimeout(function () { node.remove(); }, ms);
     }
 
+    let mode = "idle";
+    function staticMark(x, y) {
+      const node = document.createElement("span");
+      node.className = "ring";
+      node.style.width = "36px";
+      node.style.height = "36px";
+      node.style.margin = "-18px 0 0 -18px";
+      node.style.borderRadius = "999px";
+      node.style.border = "2px solid #8d3b2c";
+      place(node, x, y);
+    }
+
     function play(x, y, kind) {
-      if (kit.reduced()) return;
+      mode = "spark";
+      if (kit.reduced()) {
+        fx.replaceChildren();
+        staticMark(x, y);
+        return;
+      }
       if (fx.childElementCount > maxNodes) return;
       const ms = 480;
       if (kind === "ring" || kind === "ripple") {
@@ -124,10 +142,33 @@
     }
 
     canvas.addEventListener("pointerup", function (event) {
-      if (event.target.closest("select")) return;
+      if (event.target.closest("select, button")) return;
       const rect = canvas.getBoundingClientRect();
       play(event.clientX - rect.left, event.clientY - rect.top, variant.value);
     });
+    document.getElementById("replay").addEventListener("click", function () {
+      mode = "idle";
+      fx.replaceChildren();
+      const rect = canvas.getBoundingClientRect();
+      play(rect.width * 0.62, rect.height * 0.58, variant.value);
+    });
+    window.__preview = {
+      id: "animate-click",
+      mechanism: "click-fx",
+      expectAfter: "spark",
+      trigger: function () {
+        const rect = canvas.getBoundingClientRect();
+        play(Math.max(48, rect.width * 0.62), Math.max(48, rect.height * 0.58), variant.value);
+        return mode;
+      },
+      reset: function () {
+        mode = "idle";
+        fx.replaceChildren();
+        return mode;
+      },
+      readRaw: function () { return mode; },
+      read: function () { return mode; }
+    };
   </script>
 </body>
 </html>

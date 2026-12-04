@@ -4,8 +4,14 @@
   function add(id, title, expectAfter, mechanism, setup) {
     S[id] = function (root) {
       var ui = H.shell(root, { title: title });
+      ui.page.dataset.motion = H.reduced() ? "reduce" : "full";
       var api = setup(ui);
-      ui.reset.addEventListener("click", function () { (api.reset || api.play)(); });
+      ui.reset.addEventListener("click", function () {
+        if (api.reset) api.reset();
+        var run = function () { if (api.play) api.play(); };
+        if (H.reduced()) run();
+        else requestAnimationFrame(function () { requestAnimationFrame(run); });
+      });
       H.expose(id, mechanism, { trigger: api.play, reset: api.reset || api.play, read: api.read, page: ui.page, expectAfter: expectAfter });
       if (api.boot) api.boot();
     };

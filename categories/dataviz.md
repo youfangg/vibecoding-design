@@ -1,6 +1,6 @@
 # 数据可视化动效
 
-本类共 20 条，来自分册「[加载与数据可视化](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/673e7354-127e-4d15-a31c-4b219a01ee8a)」。在 `data/cases.json` 中对应 `category` 为 `dataviz`。复制下方提示词即可用于 AI Coding。
+本类共 21 条，来自分册「[加载与数据可视化](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/673e7354-127e-4d15-a31c-4b219a01ee8a)」。在 `data/cases.json` 中对应 `category` 为 `dataviz`。复制下方提示词即可用于 AI Coding。
 
 - [环形百分比 / Circular Progress](#magic-circular-progress)
 - [Nivo 雷达图展开](#nivo-radar)
@@ -25,6 +25,7 @@
 - [图标云 / Icon Cloud](#magic-icon-cloud)
 - [轨道环绕 / Orbiting Circles](#magic-orbiting-circles)
 
+- [里程表翻数 / Counter](#rb-counter)
 ## 数值滚动 / Number Ticker
 
 <a id="number-ticker"></a>
@@ -584,3 +585,32 @@ Stream 图把多系列随时间堆成柔性带状。入场时带状像浪一样�
 【运动】布局 500–800ms 重新分配，标签在面积稳定后出现，过小块放到 tooltip。
 【不要】小块上硬塞看不清的字；下钻无路径面包屑；颜色无图例。reduced-motion 时取消面积补间，直接切到新布局。
 ```
+
+## 里程表翻数 / Counter
+
+<a id="rb-counter"></a>
+
+- 来源：AI Coding
+- 作者：React Bits
+- 日期：采集于 2026-12-05
+- 子类：里程表式翻数
+- 触发：in-view / data change
+- 技术栈：React / Motion
+- 官方演示：https://www.reactbits.dev/components/counter
+- 分册锚点：[rb-counter](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/673e7354-127e-4d15-a31c-4b219a01ee8a#rb-counter)
+
+数字如里程表逐位滚动到新值，支持货币与分隔符。比单纯 Number Ticker 更强调位间翻滚。
+
+链接：
+
+- [打开 React Bits Counter 演示](https://www.reactbits.dev/components/counter)（React Bits）
+
+### 提示词
+
+```
+【场景】财务看板「本月收款」：¥128,460 进入视口时各位翻滚到位；筛选日期后再次翻到新值。
+【触发】in-view 一次；数据变更再次播放。
+【运动】每位独立滚动 400–700ms，高位可略晚。reduced-motion 下直接落值。
+【不要】与 Sliding Number / Number Ticker 文案混用同一机制名；长正文旁不要持续翻滚。
+```
+

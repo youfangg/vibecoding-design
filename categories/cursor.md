@@ -1,6 +1,6 @@
 # 指针与光标
 
-本类共 11 条，来自分册「[粒子、流体与光标](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/51a8953b-ee93-4e24-ad7d-13911f879ce9)」。在 `data/cases.json` 中对应 `category` 为 `cursor`。复制下方提示词即可用于 AI Coding。
+本类共 12 条，来自分册「[粒子、流体与光标](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/51a8953b-ee93-4e24-ad7d-13911f879ce9)」。在 `data/cases.json` 中对应 `category` 为 `cursor`。复制下方提示词即可用于 AI Coding。
 
 - [文字拖尾光标 / Text Cursor](#rb-text-cursor)
 ## 目录
@@ -16,6 +16,7 @@
 - [跟随指针 / Pointer](#magic-pointer)
 - [光标跟踪器 / Cursor Tracker](#animata-cursor-tracker)
 
+- [烟雾拖尾光标 / Ghost Cursor](#rb-ghost-cursor)
 ## 软体光标 / Blob Cursor
 
 <a id="rb-blob-cursor"></a>
@@ -323,3 +324,32 @@
 【运动】字的旋转轻微、不转圈发晕；数量有上限，避免拖一条长蛇。
 【不要】拖尾挡住链接与按钮热区；在输入框里仍盖字；没有系统光标回退（尤其是触摸设备可关闭）。
 ```
+
+## 烟雾拖尾光标 / Ghost Cursor
+
+<a id="rb-ghost-cursor"></a>
+
+- 来源：AI Coding
+- 作者：React Bits
+- 日期：采集于 2026-12-05
+- 子类：烟雾状光标拖尾
+- 触发：pointer move
+- 技术栈：React / Canvas
+- 官方演示：https://www.reactbits.dev/animations/ghost-cursor
+- 分册锚点：[rb-ghost-cursor](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/51a8953b-ee93-4e24-ad7d-13911f879ce9#rb-ghost-cursor)
+
+光标后飘起一缕发光烟雾并向上散开。比粒子火花更软，适合氛围向作品集（仅桌面）。
+
+链接：
+
+- [打开 React Bits Ghost Cursor 演示](https://www.reactbits.dev/animations/ghost-cursor)（React Bits）
+
+### 提示词
+
+```
+【场景】插画作品集桌面浏览：自定义光标后有烟雾拖尾，移过作品缩略图时拖尾变亮。
+【触发】pointer move；仅 fine pointer；触控与键盘保留系统光标。
+【运动】烟雾上升并消散约 400–700ms。reduced-motion 关闭拖尾。
+【不要】默认给全站；不要挡住点击命中；弱设备关闭。
+```
+

@@ -1,6 +1,6 @@
 # 过渡与页面切换
 
-本类共 10 条，来自分册「[滚动叙事与页面转场](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/0997f84d-dc82-4e9c-8b53-87bd4e3f697a)」。在 `data/cases.json` 中对应 `category` 为 `transition`。复制下方提示词即可用于 AI Coding。
+本类共 11 条，来自分册「[滚动叙事与页面转场](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/0997f84d-dc82-4e9c-8b53-87bd4e3f697a)」。在 `data/cases.json` 中对应 `category` 为 `transition`。复制下方提示词即可用于 AI Coding。
 
 - [页面视图转场 / Page Transition](#animate-page-transition)
 ## 目录
@@ -15,6 +15,7 @@
 - [动画模态框 / Animated Modal](#aceternity-animated-modal)
 - [主题切换遮罩 / Animated Theme Toggler](#magic-theme-toggler)
 
+- [英雄视频对话框 / Hero Video Dialog](#magic-hero-video-dialog)
 ## 并行页面转场 / Parallel Page Transitions
 
 <a id="parallel-transitions"></a>
@@ -301,3 +302,32 @@
 【运动】共享元素 400–600ms  morph 到新位置；其余内容短淡入，不要整页闪白。尊重 prefers-reduced-motion，改为瞬时切换或 150ms 淡入。
 【不要】忘记回退路由；在不支持 View Transitions 的浏览器空白；把不该共享的区块硬连在一起。
 ```
+
+## 英雄视频对话框 / Hero Video Dialog
+
+<a id="magic-hero-video-dialog"></a>
+
+- 来源：AI Coding
+- 作者：Magic UI
+- 日期：采集于 2026-12-05
+- 子类：缩略图开成视频模态
+- 触发：click / keyboard
+- 技术栈：React / Tailwind / Motion
+- 官方演示：https://magicui.design/docs/components/hero-video-dialog
+- 分册锚点：[magic-hero-video-dialog](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/0997f84d-dc82-4e9c-8b53-87bd4e3f697a#magic-hero-video-dialog)
+
+英雄区视频缩略图一点开成模态播放器，带共享布局感的放大。适合产品演示与课程预告。
+
+链接：
+
+- [打开 Magic UI Hero Video Dialog 演示](https://magicui.design/docs/components/hero-video-dialog)（Magic UI）
+
+### 提示词
+
+```
+【场景】在线课程首页：封面「3 分钟看懂本课」缩略图，点开放大为模态视频（可用无声海报+播放控件示意）。
+【触发】click / Enter；Esc 与遮罩关闭；打开期间锁背景滚动与外部点击。
+【运动】缩略图到模态 280–380ms 共享布局缩放；关闭原路返回。reduced-motion 下淡入模态。
+【不要】自动外链真视频广告；不要转场中可点背后按钮；保留关闭按钮与焦点陷阱。
+```
+

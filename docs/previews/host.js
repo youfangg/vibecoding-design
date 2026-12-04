@@ -40,6 +40,30 @@
     return node;
   }
 
+  function tween(ms, draw) {
+    var dead = false;
+    var raf = 0;
+    if (reduced() || !(ms > 0)) {
+      draw(1);
+    } else {
+      var t0 = 0;
+      function frame(now) {
+        if (dead) return;
+        if (!t0) t0 = now;
+        var p = Math.min(1, (now - t0) / ms);
+        draw(1 - Math.pow(1 - p, 3));
+        if (p < 1) raf = requestAnimationFrame(frame);
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    return {
+      stop: function () {
+        dead = true;
+        if (raf) cancelAnimationFrame(raf);
+      }
+    };
+  }
+
   function expose(id, mechanism, api) {
     let plays = 0;
     function run(fn) {
@@ -62,6 +86,6 @@
     paint();
   }
 
-  window.Host = { reduced: reduced, shell: shell, el: el, expose: expose };
+  window.Host = { reduced: reduced, shell: shell, el: el, expose: expose, tween: tween };
   window.SCENES = window.SCENES || {};
 })();

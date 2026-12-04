@@ -1,6 +1,6 @@
 # 翻转与 3D
 
-本类共 25 条，来自分册「[三维与光影材质](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2)」。在 `data/cases.json` 中对应 `category` 为 `flip3d`。复制下方提示词即可用于 AI Coding。
+本类共 27 条，来自分册「[三维与光影材质](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2)」。在 `data/cases.json` 中对应 `category` 为 `flip3d`。复制下方提示词即可用于 AI Coding。
 
 - [层叠视差字 / Depth Text](#rb-depth-text)
 - [半球穹顶画廊 / Dome Gallery](#rb-dome-gallery)
@@ -30,6 +30,8 @@
 - [立方盒走马灯 / Box Carousel](#fancy-box-carousel)
 - [FLIP 走马灯 / FLIP Carousel](#gsap-flip-carousel)
 
+- [三维圆环走马灯 / Circular Carousel](#rb-circular-carousel)
+- [全息倾斜名片 / Profile Card](#rb-profile-card)
 ## 滚动 3D 走马灯 / On-Scroll 3D Carousel
 
 <a id="scroll-3d-carousel"></a>
@@ -735,3 +737,60 @@ Codrops 教程里的一组 R3F 实验性走马灯，探索不同的三维浏览�
 【运动】入场 600–900ms，模糊 8px 收到 0；视差幅度克制，不要露出明显空边。
 【不要】层数过多遮挡标题；视差幅度大到眩晕；没有减动效方案。
 ```
+
+## 三维圆环走马灯 / Circular Carousel
+
+<a id="rb-circular-carousel"></a>
+
+- 来源：AI Coding
+- 作者：React Bits
+- 日期：采集于 2026-12-05
+- 子类：可拖拽三维圆环画廊
+- 触发：drag / click / keyboard
+- 技术栈：React / Three-ish / Motion
+- 官方演示：https://www.reactbits.dev/components/circular-carousel
+- 分册锚点：[rb-circular-carousel](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2#rb-circular-carousel)
+
+图片排成可弯曲的三维环，带惯性拖拽、吸附与点击聚焦。比平面弧形画廊更有景深。
+
+链接：
+
+- [打开 React Bits Circular Carousel 演示](https://www.reactbits.dev/components/circular-carousel)（React Bits）
+
+### 提示词
+
+```
+【场景】独立摄影师作品集：12 张成片围成圆环，拖拽旋转，点击一张拉近并显示标题与拍摄地。
+【触发】drag 惯性；click 聚焦；左右键切换；提供「平面列表」回退。
+【运动】环有弯曲与景深；松手吸附到最近卡；聚焦 300–450ms。reduced-motion 下平面条带。
+【不要】挡住导航文字；弱设备降到 2D；不要逐像素复刻官方贴图。
+```
+
+## 全息倾斜名片 / Profile Card
+
+<a id="rb-profile-card"></a>
+
+- 来源：AI Coding
+- 作者：React Bits
+- 日期：采集于 2026-12-05
+- 子类：全息箔名片倾斜
+- 触发：pointer move / hover
+- 技术栈：React / CSS 3D
+- 官方演示：https://www.reactbits.dev/components/profile-card
+- 分册锚点：[rb-profile-card](https://cursor.com/canvas/store-1cd43420-43a9-43f1-9c13-da70c2d85a9f/ba239dfa-f2ef-4a20-8370-28cb9aca4bc2#rb-profile-card)
+
+个人名片随指针倾斜，全息箔在网格纹理里发亮。适合团队页或创作者主页。
+
+链接：
+
+- [打开 React Bits Profile Card 演示](https://www.reactbits.dev/components/profile-card)（React Bits）
+
+### 提示词
+
+```
+【场景】工作室「认识我们」：成员名片含姓名、职位、一句简介；指针移动时卡面倾斜，箔面高光滑动。
+【触发】pointer move；触控用轻微静态箔面。
+【运动】倾斜限 ±8–12°；高光跟手。reduced-motion 下无倾斜。
+【不要】与普通 3D Card 文案雷同——必须出现全息箔/网格纹理机制；不要遮挡姓名。
+```
+

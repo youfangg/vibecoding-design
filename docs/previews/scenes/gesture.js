@@ -4,10 +4,13 @@
   function add(id, title, expectAfter, mechanism, setup) {
     S[id] = function (root) {
       var ui = H.shell(root, { title: title, limit: setup.limit });
+      ui.page.dataset.motion = H.reduced() ? "reduce" : "full";
       var api = setup(ui);
       ui.reset.addEventListener("click", function () {
         if (api.reset) api.reset();
-        api.play();
+        var run = function () { if (api.play) api.play(); };
+        if (H.reduced()) run();
+        else requestAnimationFrame(function () { requestAnimationFrame(run); });
       });
       H.expose(id, mechanism, { trigger: api.play, reset: api.reset || api.play, read: api.read, page: ui.page, expectAfter: expectAfter });
       if (api.boot) api.boot();
@@ -213,18 +216,147 @@
     return { play: function () { mode = "on"; lamp.style.background = "#e7c48a"; lamp.style.color = "#241c16"; }, reset: function () { mode = "off"; lamp.style.background = "#1b1714"; lamp.style.color = "#3a342c"; }, read: function () { return mode; } };
   });
   add("rb-infinite-menu", "球面菜单", "item", "sphere-menu-step", function (ui) {
-    var tile = H.el("div", null, "茶");
-    tile.style.cssText = "margin:20px auto;width:64px;height:64px;background:#e7c48a;display:grid;place-items:center;border-radius:12px";
-    ui.body.append(tile);
+    var items = [
+      { name: "茶单", note: "桂花与岩茶" },
+      { name: "诗集", note: "北岛、海子" },
+      { name: "席位", note: "靠窗还剩 4" },
+      { name: "夜航", note: "周四 19:30" },
+      { name: "会员", note: "本月书单" }
+    ];
+    var note = H.el("p", null, "书店球面菜单。左右转一格，正面那项写清去处，其余贴在球面上。");
+    note.style.cssText = "margin:8px 12px 0;color:#7a6a58;font-size:12px";
+    var stage = H.el("div");
+    stage.tabIndex = 0;
+    stage.setAttribute("aria-label", "球面菜单");
+    stage.style.cssText = "position:relative;height:168px;margin:8px 12px;perspective:520px;outline:none";
+    var globe = H.el("div");
+    globe.style.cssText = "position:absolute;inset:0;transform-style:preserve-3d;transition:none";
+    var faces = items.map(function (item, i) {
+      var face = H.el("button");
+      face.type = "button";
+      face.style.cssText = "position:absolute;left:50%;top:42px;width:108px;margin-left:-54px;padding:8px;border:1px solid #241c16;border-radius:12px;background:#fffaf4;transform-style:preserve-3d";
+      face.append(H.el("strong", null, item.name));
+      var sub = H.el("span", null, item.note);
+      sub.style.cssText = "display:block;font-size:12px;color:#7a6a58";
+      face.append(sub);
+      globe.append(face);
+      face.addEventListener("click", function () { turn(i); });
+      return face;
+    });
+    stage.append(globe);
+    var prev = H.el("button", null, "上一格");
+    var next = H.el("button", null, "下一格");
+    [prev, next].forEach(function (b) {
+      b.type = "button";
+      b.style.cssText = "min-height:36px;margin:0 8px 8px 12px;border:1px solid #241c16;background:#fffaf4;border-radius:8px;padding:0 10px";
+    });
+    ui.body.append(note, stage, prev, next);
+    var index = 0;
+    var angle = 0;
+    var job = null;
     var mode = "tea";
-    return { play: function () { mode = "item"; tile.textContent = "诗"; tile.style.transform = "rotateY(40deg)"; }, reset: function () { mode = "tea"; tile.textContent = "茶"; tile.style.transform = "none"; }, read: function () { return mode; } };
+    function layout(deg) {
+      angle = deg;
+      faces.forEach(function (face, i) {
+        var a = deg + i * (360 / items.length);
+        face.style.transform = "rotateY(" + a + "deg) translateZ(118px)";
+        var front = Math.cos(a * Math.PI / 180);
+        face.style.opacity = String(0.35 + 0.65 * Math.max(0, front));
+      });
+    }
+    function turn(nextIndex) {
+      var n = (nextIndex + items.length) % items.length;
+      var from = angle;
+      var to = -n * (360 / items.length);
+      while (to - from > 180) to -= 360;
+      while (from - to > 180) to += 360;
+      if (job) job.stop();
+      job = H.tween(H.reduced() ? 0 : 560, function (e) { layout(from + (to - from) * e); });
+      index = n;
+      mode = n === 0 ? "tea" : "item";
+    }
+    prev.addEventListener("click", function () { turn(index - 1); });
+    next.addEventListener("click", function () { turn(index + 1); });
+    stage.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowRight") { event.preventDefault(); turn(index + 1); }
+      if (event.key === "ArrowLeft") { event.preventDefault(); turn(index - 1); }
+    });
+    layout(0);
+    return {
+      play: function () { turn(1); mode = "item"; },
+      reset: function () { turn(0); mode = "tea"; },
+      read: function () { return mode; }
+    };
   });
   add("rb-option-wheel", "弧形选择", "b", "arc-option", function (ui) {
-    var label = H.el("div", null, "A 少糖");
-    label.style.cssText = "margin:16px;font-family:serif;font-size:1.3rem";
-    ui.body.append(label);
+    var options = ["少糖", "标准", "多糖", "加奶"];
+    var note = H.el("p", null, "桂花拿铁的甜度。拨轮停在弧心，键盘左右也能换。");
+    note.style.cssText = "margin:8px 12px 0;color:#7a6a58;font-size:12px";
+    var stage = H.el("div");
+    stage.tabIndex = 0;
+    stage.setAttribute("aria-label", "甜度拨轮");
+    stage.style.cssText = "position:relative;height:150px;margin:4px 12px 8px;overflow:hidden";
+    var wheel = H.el("div");
+    wheel.style.cssText = "position:absolute;left:50%;top:18px;width:0;height:0;transition:none";
+    var nodes = options.map(function (name, i) {
+      var b = H.el("button", null, name);
+      b.type = "button";
+      b.style.cssText = "position:absolute;width:72px;min-height:36px;margin:-18px 0 0 -36px;border:1px solid #241c16;border-radius:999px;background:#fffaf4";
+      wheel.append(b);
+      b.addEventListener("click", function () { select(i); });
+      return b;
+    });
+    var hub = H.el("div", null, "桂花拿铁");
+    hub.style.cssText = "position:absolute;left:50%;top:108px;transform:translateX(-50%);font-size:12px;color:#7a6a58";
+    stage.append(wheel, hub);
+    ui.body.append(note, stage);
+    var index = 0;
+    var rotation = 0;
+    var job = null;
     var mode = "a";
-    return { play: function () { mode = "b"; label.textContent = "B 标准"; }, reset: function () { mode = "a"; label.textContent = "A 少糖"; }, read: function () { return mode; } };
+    function layout(deg) {
+      rotation = deg;
+      nodes.forEach(function (node, i) {
+        var a = (deg + i * 28 - 28) * Math.PI / 180;
+        var x = Math.sin(a) * 118;
+        var y = (1 - Math.cos(a)) * 46;
+        node.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
+        node.style.background = i === index ? "#241c16" : "#fffaf4";
+        node.style.color = i === index ? "#f6f1e8" : "#241c16";
+      });
+      hub.textContent = "桂花拿铁 · " + options[index];
+    }
+    function select(next) {
+      var n = Math.max(0, Math.min(options.length - 1, next));
+      var from = rotation;
+      var to = -(n - 1) * 28;
+      if (job) job.stop();
+      index = n;
+      mode = n === 1 ? "b" : "a";
+      job = H.tween(H.reduced() ? 0 : 420, function (e) { layout(from + (to - from) * e); });
+    }
+    stage.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowRight") { event.preventDefault(); select(index + 1); }
+      if (event.key === "ArrowLeft") { event.preventDefault(); select(index - 1); }
+    });
+    var drag = null;
+    stage.addEventListener("pointerdown", function (event) {
+      if (event.pointerType === "touch" && event.target === stage) return;
+      drag = event.clientX;
+      stage.setPointerCapture(event.pointerId);
+    });
+    stage.addEventListener("pointerup", function (event) {
+      if (drag == null) return;
+      var dx = event.clientX - drag;
+      drag = null;
+      if (Math.abs(dx) > 16) select(index + (dx < 0 ? 1 : -1));
+    });
+    layout(28);
+    return {
+      play: function () { select(1); mode = "b"; },
+      reset: function () { select(0); mode = "a"; },
+      read: function () { return mode; }
+    };
   });
   add("rb-shredder", "碎纸", "shredded", "shred-strip", function (ui) {
     var mail = H.el("div", null, "中奖通知");
